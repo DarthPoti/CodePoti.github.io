@@ -1,0 +1,5 @@
+# CodePoti, by DarthPoti
+User-agent: *
+Allow: /
+
+Sitemap: https://codepoti.com/sitemap.xml
