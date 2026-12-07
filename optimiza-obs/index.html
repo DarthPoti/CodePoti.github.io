@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<!-- Optimiza tu OBS V1.2 · by DarthPoti · CodePoti (codepoti.com) -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mejores ajustes de OBS para Twitch, YouTube, Kick y TikTok · Calculadora gratis · CodePoti</title>
+<meta name="description" content="Calculadora gratis para configurar OBS Studio para streaming: dinos tu PC, tu internet y dónde emites y te damos la resolución, el bitrate, el codificador y el audio ideales para Twitch, YouTube, Kick y TikTok. By DarthPoti.">
+<meta name="author" content="DarthPoti">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<!-- SEO V1.1 (Ernesto): el canonical lo pone el script (/optimiza-obs/ en español, ?lang=en en inglés) -->
+<link rel="alternate" hreflang="es" href="https://codepoti.com/optimiza-obs/">
+<link rel="alternate" hreflang="en" href="https://codepoti.com/optimiza-obs/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://codepoti.com/optimiza-obs/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CodePoti">
+<meta property="og:url" content="https://codepoti.com/optimiza-obs/">
+<meta property="og:title" content="Optimiza tu OBS · Ajustes de OBS a tu medida, gratis">
+<meta property="og:description" content="Ajustes de OBS a tu medida en un minuto, gratis y sin registro: bitrate, resolución y codificador para Twitch, YouTube, Kick y TikTok. By DarthPoti.">
+<meta property="og:image" content="https://codepoti.com/optimiza-obs/og-optimiza-obs.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://codepoti.com/optimiza-obs/og-optimiza-obs.jpg">
+<meta name="theme-color" content="#07060a">
+<link rel="icon" href="/logo.webp" type="image/webp">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"WebApplication","@id":"https://codepoti.com/optimiza-obs/#app","name":"Optimiza tu OBS","alternateName":["Optimize your OBS","Calculadora de ajustes de OBS"],"url":"https://codepoti.com/optimiza-obs/","description":"Calculadora gratis para configurar OBS Studio para streaming: dinos tu PC, tu internet y dónde emites y te damos la resolución, el bitrate, el codificador y el audio ideales para Twitch, YouTube, Kick y TikTok. By DarthPoti.","applicationCategory":"MultimediaApplication","operatingSystem":"Windows, macOS, Linux (navegador)","browserRequirements":"Requiere JavaScript","inLanguage":["es","en"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"author":{"@id":"https://codepoti.com/#darthpoti"},"publisher":{"@id":"https://codepoti.com/#darthpoti"},"image":"https://codepoti.com/optimiza-obs/og-optimiza-obs.jpg"},
+ {"@type":"Person","@id":"https://codepoti.com/#darthpoti","name":"DarthPoti","url":"https://codepoti.com/"},
+ {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"CodePoti","item":"https://codepoti.com/"},{"@type":"ListItem","position":2,"name":"Optimiza tu OBS","item":"https://codepoti.com/optimiza-obs/"}]}
+]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* by DarthPoti */
+:root{--ink:#07060a;--ink2:#0f0d12;--oro:#d4a937;--oro-claro:#f1d27a;--oro-oscuro:#8a6a1c;--sobre-oro:#120d02;--vivo:#e5322b;--ok:#7fc77a;--ice:#fbf3de;--mist:#d4c9b0;--muted:#9b917c;--vidrio:rgb(247 220 160 / .035);--borde:rgb(247 220 160 / .13);--r:16px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--ice);font-family:"Montserrat",ui-sans-serif,system-ui,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(900px 500px at 85% -10%,rgb(212 169 55 / .14),transparent 60%),radial-gradient(700px 400px at -10% 30%,rgb(212 169 55 / .06),transparent 60%);z-index:-1}
+a{color:var(--oro-claro)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ice);font-weight:800;letter-spacing:.02em}
+.brand b{color:var(--oro)}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase}
+.logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--oro-claro),var(--oro) 55%,var(--oro-oscuro));display:grid;place-items:center;color:var(--sobre-oro);font-weight:900}
+.lang{display:flex;border:1px solid var(--borde);border-radius:999px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--mist);font:600 .8rem inherit;font-family:inherit;padding:7px 13px;cursor:pointer}
+.lang button.on{background:var(--oro);color:var(--sobre-oro)}
+.hero{padding:26px 0 18px}
+.kicker{display:inline-flex;gap:8px;align-items:center;font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--oro)}
+.kicker:before{content:"";width:22px;height:2px;background:var(--oro)}
+h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.05;margin:.35em 0 .3em;font-weight:900;letter-spacing:-.02em}
+h1 span{background:linear-gradient(90deg,var(--oro-claro),var(--oro));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{max-width:720px;color:var(--mist);font-size:1.05rem;margin:0}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.badge{border:1px solid var(--borde);background:var(--vidrio);border-radius:999px;padding:5px 12px;font-size:.78rem;color:var(--mist)}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:22px;align-items:start;margin-top:22px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,rgb(247 220 160 / .05),rgb(247 220 160 / .02));border:1px solid var(--borde);border-radius:var(--r);padding:20px}
+.step{margin-bottom:16px}
+.step h2{display:flex;align-items:center;gap:10px;font-size:1.02rem;margin:0 0 14px;font-weight:800}
+.step h2 i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--oro);color:var(--sobre-oro);display:grid;place-items:center;font-size:.8rem;font-weight:900}
+.f{margin-bottom:14px}
+.f:last-child{margin-bottom:0}
+.f>label,.f>.lb{display:block;font-size:.8rem;font-weight:700;color:var(--mist);margin-bottom:6px}
+.hint{font-size:.74rem;color:var(--muted);margin-top:5px}
+select,input[type=number]{width:100%;background:var(--ink2);color:var(--ice);border:1px solid var(--borde);border-radius:10px;padding:10px 12px;font:500 .92rem inherit;font-family:inherit;outline:none}
+select:focus,input:focus{border-color:var(--oro)}
+optgroup{color:var(--oro)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;border:1px solid var(--borde);border-radius:999px;padding:7px 13px;font-size:.83rem;font-weight:600;color:var(--mist);background:var(--vidrio);transition:.15s}
+.chips input:checked+span{background:var(--oro);border-color:var(--oro);color:var(--sobre-oro)}
+.chips input:focus-visible+span{outline:2px solid var(--oro-claro);outline-offset:2px}
+.combo{position:relative}
+.combo input{width:100%;background:var(--ink2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23d4a937' stroke-width='2.4'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E") no-repeat right 12px center;color:var(--ice);border:1px solid var(--borde);border-radius:10px;padding:10px 38px 10px 12px;font:500 .92rem inherit;font-family:inherit;outline:none}
+.combo input:focus{border-color:var(--oro)}
+.cl{position:absolute;z-index:20;left:0;right:0;top:calc(100% + 4px);max-height:320px;overflow:auto;margin:0;padding:6px;list-style:none;background:#0d0b10;border:1px solid var(--oro-oscuro);border-radius:12px;box-shadow:0 14px 40px rgb(0 0 0 / .6)}
+.cl li{padding:8px 10px;border-radius:8px;font-size:.88rem;cursor:pointer;color:var(--ice)}
+.cl li.grp{cursor:default;font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--oro);padding:10px 10px 4px}
+.cl li.act,.cl li[aria-selected=true]{background:rgb(212 169 55 / .16)}
+.cl li.none{color:var(--muted);cursor:default}
+.cl li small{color:var(--muted);margin-left:6px}
+.gi{color:var(--oro-claro)}
+.side{position:sticky;top:14px}
+@media(max-width:900px){.side{position:static}}
+.sum h3{margin:0;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--oro)}
+.big{display:flex;gap:18px;align-items:center;margin:12px 0 8px}
+.gauge{flex:0 0 112px;height:112px;position:relative}
+.gauge svg{transform:rotate(-90deg)}
+.gauge b{position:absolute;inset:0;display:grid;place-items:center;font-size:1.9rem;font-weight:900}
+.gauge b small{display:block;font-size:.62rem;color:var(--muted);font-weight:600;letter-spacing:.08em;margin-top:-6px;text-align:center}
+.verdict{font-weight:800;font-size:1.1rem}
+.verdict+p{margin:.2em 0 0;color:var(--mist);font-size:.85rem}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+.kpi{background:var(--ink2);border:1px solid var(--borde);border-radius:12px;padding:10px 12px}
+.kpi span{display:block;font-size:.7rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.kpi b{font-size:1.15rem;font-weight:800}
+.kpi b small{font-size:.7rem;color:var(--muted);font-weight:600;margin-left:3px}
+.meter{height:8px;border-radius:9px;background:var(--ink2);border:1px solid var(--borde);overflow:hidden;margin:6px 0 4px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--oro-oscuro),var(--oro-claro))}
+.small{font-size:.78rem;color:var(--muted)}
+.factors{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.factors li{display:flex;gap:8px;font-size:.83rem;color:var(--mist)}
+.factors li:before{content:"+";flex:0 0 18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:.75rem;font-weight:900;background:rgb(127 199 122 / .18);color:var(--ok)}
+.factors li.neg:before{content:"–";background:rgb(229 50 43 / .18);color:#ff7a74}
+.vert{margin-top:12px;padding:10px 12px;border:1px dashed var(--borde);border-radius:12px;font-size:.84rem;color:var(--mist)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{border:1px solid var(--oro);background:var(--oro);color:var(--sobre-oro);border-radius:10px;padding:9px 14px;font:700 .83rem inherit;font-family:inherit;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--oro-claro)}
+.btn:hover{filter:brightness(1.08)}
+section.det{margin-top:34px}
+section.det h2,section.more h2{font-size:1.5rem;font-weight:900;margin:0 0 6px}
+section.det>p{color:var(--mist);margin:0 0 16px;max-width:760px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tabs button{border:1px solid var(--borde);background:var(--vidrio);color:var(--mist);border-radius:10px;padding:8px 14px;font:700 .83rem inherit;font-family:inherit;cursor:pointer}
+.tabs button.on{background:var(--oro);color:var(--sobre-oro);border-color:var(--oro)}
+.path{font-size:.78rem;color:var(--oro);font-weight:700;margin:0 0 10px}
+table.set{width:100%;border-collapse:collapse}
+table.set td{padding:11px 10px;border-top:1px solid var(--borde);vertical-align:top}
+table.set td:first-child{width:30%;font-weight:700;font-size:.86rem;color:var(--mist)}
+table.set td:nth-child(2){width:28%;font-weight:800;color:var(--oro-claro);font-size:.9rem}
+table.set td:last-child{font-size:.82rem;color:var(--muted)}
+@media(max-width:640px){table.set td{display:block;width:auto!important;border:0;padding:3px 0}table.set tr{display:block;border-top:1px solid var(--borde);padding:10px 0}}
+.tips{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.tip{background:var(--vidrio);border:1px solid var(--borde);border-left:3px solid var(--oro);border-radius:12px;padding:12px 14px}
+.tip b{display:block;margin-bottom:4px;font-size:.9rem}
+.tip p{margin:0;font-size:.82rem;color:var(--mist)}
+.tip.warn{border-left-color:var(--vivo)}
+section.more{margin-top:34px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.cols ol,.cols ul{margin:8px 0 0;padding-left:20px;color:var(--mist);font-size:.86rem}
+.cols li{margin-bottom:6px}
+footer{margin:46px 0 30px;padding-top:20px;border-top:1px solid var(--borde);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:.78rem;color:var(--muted)}
+footer b{color:var(--oro)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(30px);opacity:0;background:var(--oro);color:var(--sobre-oro);font-weight:800;padding:10px 18px;border-radius:999px;transition:.25s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <a class="brand" href="https://codepoti.com/"><span class="logo">CP</span><span>Code<b>Poti</b><small>by DarthPoti</small></span></a>
+  <div class="lang" role="group" aria-label="Idioma / Language"><button data-l="es">ES</button><button data-l="en">EN</button></div>
+</header>
+
+<section class="hero">
+  <span class="kicker" data-t="kicker"></span>
+  <h1 data-t="h1" data-html></h1>
+  <p class="lede" data-t="lede"></p>
+  <div class="badges"><span class="badge" data-t="b1"></span><span class="badge" data-t="b2"></span><span class="badge" data-t="b3"></span></div>
+</section>
+
+<div class="grid">
+<form class="card" id="f" onsubmit="return false" autocomplete="off">
+  <div class="step"><h2><i>1</i><span data-t="s1"></span></h2>
+    <div class="two">
+      <div class="f"><label for="os" data-t="l_os"></label><select id="os"></select></div>
+      <div class="f"><label for="ram" data-t="l_ram"></label><select id="ram"></select></div>
+    </div>
+    <div class="f"><label for="gpu" data-t="l_gpu"></label><div class="combo" id="c_gpu"><input id="gpu" type="text" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="l_gpu" autocomplete="off" spellcheck="false"><ul class="cl" id="l_gpu" role="listbox" hidden></ul></div><div class="hint" id="gpuinfo"></div><div class="hint" data-t="h_gpu"></div></div>
+    <div class="f" id="f_cpu"><label for="cpu" data-t="l_cpu"></label><div class="combo" id="c_cpu"><input id="cpu" type="text" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="l_cpu" autocomplete="off" spellcheck="false"><ul class="cl" id="l_cpu" role="listbox" hidden></ul></div><div class="hint" id="cpuinfo"></div></div>
+    <div class="f"><label for="mon" data-t="l_mon"></label><select id="mon"></select></div>
+  </div>
+  <div class="step"><h2><i>2</i><span data-t="s2"></span></h2>
+    <div class="two">
+      <div class="f"><label for="up" data-t="l_up"></label><input id="up" type="number" min="1" max="1000" step="0.5" value="10"><div class="hint" data-t="h_up" data-html></div></div>
+      <div class="f"><label for="net" data-t="l_net"></label><select id="net"></select></div>
+    </div>
+  </div>
+  <div class="step"><h2><i>3</i><span data-t="s3"></span></h2>
+    <div class="f"><span class="lb" data-t="l_plat"></span><div class="chips" id="plat"></div></div>
+    <div class="f"><span class="lb" data-t="l_type"></span><div class="chips" id="type"></div></div>
+    <div class="f"><span class="lb" data-t="l_prio"></span><div class="chips" id="prio"></div></div>
+    <div class="f"><span class="lb" data-t="l_rec"></span><div class="chips" id="rec"></div></div>
+  </div>
+</form>
+
+<aside class="side">
+  <div class="card sum" id="sum">
+    <h3 data-t="r_t"></h3>
+    <div class="big">
+      <div class="gauge"><svg width="112" height="112" viewBox="0 0 112 112"><circle cx="56" cy="56" r="48" fill="none" stroke="rgb(247 220 160 / .1)" stroke-width="10"/><circle id="arc" cx="56" cy="56" r="48" fill="none" stroke="url(#gg)" stroke-width="10" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="301.6" style="transition:stroke-dashoffset .6s"/><defs><linearGradient id="gg"><stop offset="0" stop-color="#8a6a1c"/><stop offset="1" stop-color="#f1d27a"/></linearGradient></defs></svg><b><span><span id="score">0</span><small data-t="r_score"></small></span></b></div>
+      <div><div class="verdict" id="verdict"></div><p id="vsub"></p></div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><span data-t="k_res"></span><b id="kres"></b></div>
+      <div class="kpi"><span data-t="k_br"></span><b id="kbr"></b></div>
+      <div class="kpi"><span data-t="k_enc"></span><b id="kenc" style="font-size:.95rem"></b></div>
+      <div class="kpi"><span data-t="k_canvas"></span><b id="kcan"></b></div>
+    </div>
+    <div class="small" id="usetxt"></div>
+    <div class="meter"><i id="usebar"></i></div>
+    <div class="small" id="limtxt"></div>
+    <div class="vert" id="vert" hidden></div>
+    <ul class="factors" id="factors"></ul>
+    <div class="actions">
+      <button class="btn" type="button" id="bcopy" data-t="b_copy"></button>
+      <button class="btn ghost" type="button" id="bdl" data-t="b_dl"></button>
+      <button class="btn ghost" type="button" id="blink" data-t="b_link"></button>
+    </div>
+  </div>
+</aside>
+</div>
+
+<section class="det" id="ajustes">
+  <h2 data-t="d_t"></h2>
+  <p data-t="d_p" data-html></p>
+  <div class="card">
+    <div class="tabs" id="tabs"></div>
+    <div id="panel"></div>
+  </div>
+</section>
+
+<section class="det">
+  <h2 data-t="t_t"></h2>
+  <p data-t="t_p"></p>
+  <div class="tips" id="tips"></div>
+</section>
+
+<section class="more">
+  <h2 data-t="m_t"></h2>
+  <div class="cols">
+    <div class="card"><b data-t="m1_t"></b><ol id="m1"></ol></div>
+    <div class="card"><b data-t="m2_t"></b><ul id="m2"></ul></div>
+  </div>
+</section>
+
+<footer>
+  <div><b>Optimiza tu OBS V1.2</b> · by DarthPoti · <a href="https://codepoti.com/">codepoti.com</a></div>
+  <div data-t="foot"></div>
+</footer>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* Optimiza tu OBS V1.2 · by DarthPoti · CodePoti
+   Lógica propia. Valores orientativos basados en las guías públicas de Twitch, YouTube, Kick, TikTok y OBS Studio. */
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+
+/* ---------- Textos ---------- */
+const T={
+es:{
+ kicker:'Herramienta gratis de CodePoti',
+ ph_gpu:'Escribe tu modelo, p. ej. 4060, 6700 XT, Arc B580, M2…',ph_cpu:'Escribe tu modelo, p. ej. 5600X, 12400F, 7800X3D…',unk_gpu:'No lo sé / mi gráfica no está en la lista',unk_cpu:'No lo sé / mi procesador no está en la lista',noresult:'Sin resultados: prueba solo con el número del modelo',w_lap:'portátil',
+ gi_enc:'Codificador de vídeo: {e}',gi_none:'Sin codificador de vídeo: codificará el procesador (x264)',gi_cpu:['Procesador básico para emitir y jugar a la vez','Procesador de gama media: suficiente para emitir','Procesador potente: va sobrado'],gi_apple:'En los Mac con chip Apple, el procesador va incluido en el chip.',
+ tip_noenc_t:'Tu gráfica no tiene codificador',tip_noenc:'La {gpu} no puede codificar vídeo, así que usamos x264 (el procesador).',
+ tip_kepler_t:'OBS ya no usa el codificador de tu gráfica',tip_kepler:'Desde OBS 31, NVENC no funciona en las GTX 600 y 700. Por eso usamos x264 (el procesador).',
+ tip_eol_t:'Controladores de NVIDIA al final de su vida',tip_eol:'NVIDIA dejó de sacar controladores nuevos para las GTX 900 y 10 tras la serie 580. Instala el último disponible: OBS pide el 570 o posterior para NVENC.',
+ tip_lap_t:'Emitir con portátil',tip_lap:'Enchúfalo siempre, ponlo en una superficie dura o una base con ventilación y vigila las temperaturas.',
+ tip_igpu_t:'Gráfica integrada',tip_igpu:'Comparte memoria y potencia con el procesador. Va bien para charla y juegos ligeros; para juegos exigentes, baja la salida a 720p.',
+ h1:'Optimiza tu <span>OBS</span>',
+ lede:'Cuéntanos qué equipo tienes, cuánto internet de subida y dónde emites. Al momento te decimos qué poner en cada pestaña de OBS para que tu directo se vea nítido y tu juego no pierda fluidez.',
+ b1:'Twitch · YouTube · Kick · TikTok',b2:'Windows, Mac y Linux',b3:'Pensada para OBS 30 o superior',
+ s1:'Tu equipo',s2:'Tu conexión',s3:'Tu directo',
+ l_os:'Sistema',l_ram:'Memoria RAM',l_gpu:'Tarjeta gráfica',h_gpu:'Si emites con un segundo PC, pon los datos del PC que emite.',
+ l_cpu:'Procesador',l_mon:'Pantalla principal',l_up:'Velocidad de subida (Mbps)',
+ h_up:'Haz un test de velocidad (por ejemplo en <a href="https://www.speedtest.net/" target="_blank" rel="noopener">speedtest.net</a>) y apunta la <b>subida</b> más baja de varias pruebas.',
+ l_net:'Cómo te conectas',l_plat:'Dónde emites (puedes elegir varias)',l_type:'Qué sueles emitir',l_prio:'Qué te importa más',l_rec:'¿Guardas una grabación mientras emites?',
+ os_win:'Windows',os_mac:'macOS',os_linux:'Linux',
+ ram8:'8 GB o menos',ram16:'16 GB',ram32:'32 GB o más',
+ mon1080:'1920×1080 (Full HD)',mon1440:'2560×1440 (2K)',mon2160:'3840×2160 (4K)',monuw:'3440×1440 (ultrapanorámica)',monuw1080:'2560×1080 (ultrapanorámica)',mon1610:'16:10 (1920×1200, portátil o Mac)',
+ net_cable:'Cable de red',net_wifi:'Wi-Fi',
+ p_twitch:'Twitch',p_youtube:'YouTube',p_kick:'Kick',p_tiktok:'TikTok (vertical)',
+ c_fast:'Juegos rápidos (shooters, carreras)',c_game:'Otros juegos',c_chat:'Charla / IRL',c_art:'Creativo o pantalla',
+ pr_q:'Máxima nitidez',pr_b:'Equilibrio',pr_s:'Que el juego vaya suave',
+ rec_no:'No',rec_yes:'Sí, también grabo',
+ r_t:'Tu configuración recomendada',r_score:'NOTA',
+ k_res:'Salida',k_br:'Tasa de bits',k_enc:'Codificador',k_canvas:'Lienzo',
+ v1:'Listo para emitir',v1s:'Tu equipo y tu conexión van sobrados para esta calidad.',
+ v2:'Muy bien, con algún detalle',v2s:'Funcionará bien. Mira abajo qué te resta nota.',
+ v3:'Va justo',v3s:'Puedes emitir, pero con poco margen. Sigue los consejos de abajo.',
+ v4:'Al límite',v4s:'Hemos bajado la calidad para que el directo no se corte.',
+ use:'El directo usará {pct} % de tu subida{multi}',multi:' (repartida entre {n} emisiones)',
+ lim_plat:'El límite lo pone {p}, no tu conexión: no hace falta más.',lim_net:'El límite lo pone tu subida: dejamos margen para que no haya cortes.',
+ vert:'<b>TikTok (vertical):</b> lienzo {w}×{h} a {fps} fps y {br} kbps.',
+ f_net_ok:'Tu subida da de sobra',f_net_lim:'Tu subida limita la calidad',f_net_low:'Subida muy baja para emitir estable',
+ f_wifi:'Wi-Fi: el cable evita microcortes',f_cable:'Conectado por cable',
+ f_enc3:'Codificador de gráfica moderno y eficiente',f_enc2:'Codificador de gráfica correcto',f_enc1:'Codificador de gráfica antiguo',f_enc0:'Sin codificador de gráfica: todo lo hace el procesador',
+ f_cpu_low:'Procesador justo para jugar y emitir a la vez',f_cpu_hi:'Procesador con margen',
+ f_ram8:'8 GB de RAM se quedan cortos',f_ram16:'16 GB justos si grabas y juegas a la vez',f_ram32:'RAM de sobra',
+ f_multi:'Emitir a muchas plataformas a la vez exige mucho',
+ b_copy:'Copiar ajustes',b_dl:'Descargar .txt',b_link:'Copiar enlace',
+ to_copy:'¡Ajustes copiados!',to_link:'¡Enlace copiado! Guarda o comparte tus datos',to_fail:'No se pudo copiar',
+ d_t:'Qué poner en cada pestaña de OBS',
+ d_p:'En OBS abre <b>Archivo › Ajustes</b> (en Mac, <b>OBS › Ajustes</b>). Cada pestaña de aquí corresponde a una parte de ese menú. Los cambios de esta calculadora se ven al momento.',
+ tab_out:'Salida › Emisión',tab_rec:'Salida › Grabación',tab_vid:'Vídeo',tab_aud:'Audio',tab_adv:'Avanzado',tab_src:'Fuentes y sistema',
+ t_t:'Consejos para tu caso',t_p:'Según lo que has elegido, esto es lo que más se nota.',
+ m_t:'Comprueba que todo va fino',
+ m1_t:'Prueba de 5 minutos',
+ m1:['Haz un directo de prueba (en Twitch puedes usar el modo de prueba de emisión o ponerlo en privado; en YouTube, emisión no listada).','En OBS abre <b>Vista › Estadísticas</b>.','<b>Fotogramas perdidos por red</b> por encima del 1 %: baja la tasa de bits unos 500 kbps o pásate a cable.','<b>Fotogramas omitidos por codificación</b>: el codificador no llega. Aplica el plan B.','<b>Fotogramas perdidos por renderizado</b>: la gráfica va saturada. Limita los FPS del juego.'],
+ m2_t:'Plan B si va a tirones',
+ foot:'Valores orientativos basados en las guías públicas de Twitch, YouTube, Kick, TikTok y OBS Studio. Herramienta no oficial: OBS Studio y las plataformas son marcas de sus dueños.',
+ /* ajustes */
+ o_mode:'Modo de salida',o_enc:'Codificador de vídeo',o_rescale:'Reescalar salida',o_rc:'Control de frecuencia',o_br:'Tasa de bits',o_key:'Intervalo de fotogramas clave',o_preset:'Preajuste',o_tune:'Ajuste (tuning)',o_mp:'Modo multipaso',o_prof:'Perfil',o_la:'Mirar hacia adelante',o_pvt:'Ajuste psicovisual',o_bf:'B-frames',o_cpu:'Uso de CPU (preset)',o_tu:'Preajuste (target usage)',
+ adv:'Avanzado',off:'Desactivado',on:'Activado',high:'high',
+ x_mode:'Arriba del todo en Salida. Muestra todas las opciones del codificador.',
+ x_enc_hw:'Usa el chip de vídeo de tu gráfica: el juego apenas lo nota.',x_enc_sw:'Tu gráfica no puede codificar, así que lo hace el procesador.',x_enc_mac:'El codificador por hardware de tu Mac. Es el más eficiente.',x_enc_lnx:'En Linux, las gráficas AMD e Intel codifican con VA-API.',
+ x_rescale:'La resolución final se decide en la pestaña Vídeo, así no la tocas en dos sitios.',
+ x_rc:'Tasa de bits constante: es lo que piden las plataformas para que la imagen no fluctúe.',
+ x_br_plat:'Lo máximo que aprovecha {p} a esta calidad.',x_br_net:'Lo que permite tu subida dejando margen de seguridad.',x_br_split:' Ya repartida entre tus {n} emisiones.',
+ x_key:'2 segundos es lo que piden todas las plataformas. Con 0 (automático) el directo puede verse borroso.',
+ x_nv_p:'Más número = más calidad y más trabajo para la gráfica. Este es el punto justo para tu equipo.',x_nv_t:'Prioriza la nitidez.',x_mp_on:'Analiza cada fotograma dos veces y reparte mejor la calidad en escenas con movimiento.',x_mp_off:'Una sola pasada para que la gráfica trabaje menos.',
+ x_prof:'El perfil más eficiente compatible con todas las plataformas.',x_la:'En directo apenas mejora la imagen y añade carga.',x_pvt:'Coloca la calidad donde el ojo nota la diferencia.',x_bf:'Mejoran la compresión sin retraso apreciable.',x_bf_amd0:'Tu generación de AMD no admite B-frames en H.264.',
+ x_amd_p:'Cuánto se esfuerza el codificador de AMD en cada fotograma.',x_tu:'Cuánto se esfuerza QuickSync. TU4 es el equilibrio; números más bajos dan más calidad.',
+ x_x264:'Más lento = más calidad, pero el procesador también mueve el juego.',
+ v_quality:'Calidad',v_bal:'Equilibrado',v_speed:'Velocidad',v_hq:'Alta calidad',v_mp2:'Dos pasadas (resolución de un cuarto)',v_mp1:'Pasada única',
+ /* vídeo */
+ o_base:'Resolución base (lienzo)',o_out:'Resolución de salida (escalada)',o_filter:'Filtro de escalado',o_fps:'FPS comunes',
+ x_base:'Coincide con tu pantalla, así las capturas encajan sin recolocar.',x_base4k:'Un lienzo 4K hace trabajar mucho a OBS y en directo no se aprecia. 2560×1440 se ve igual de bien. Ajusta las capturas con clic derecho › Transformar › Ajustar a la pantalla.',x_base4kq:'Tu gráfica puede con un lienzo 4K y has pedido máxima nitidez.',x_baseuw:'Las plataformas emiten en 16:9. Con este lienzo no saldrán bandas negras; recoloca la captura con clic derecho › Transformar.',x_base1610:'Las plataformas emiten en 16:9: con la resolución de tu pantalla saldrían bandas negras. Ajusta la captura con clic derecho › Transformar › Ajustar a la pantalla.',x_basev:'Solo emites en TikTok: monta las escenas en un lienzo vertical.',
+ x_out:'La mejor resolución que permiten tu conexión, tu equipo y {p}.',x_out936:'Con el tope de 6000 kbps de Twitch, 936p se ve más limpio que 1080p en juegos rápidos.',
+ x_lanczos:'El más nítido al reducir. Tu gráfica lo mueve sin esfuerzo.',x_bicubic:'Casi igual de nítido y más ligero.',x_nofilter:'Lienzo y salida coinciden: no hay que escalar.',
+ x_fps60:'En juegos, 60 fps se nota mucho en la fluidez.',x_fps30:'Para charla o contenido tranquilo, 30 fps bastan y cada fotograma sale con más calidad.',x_fps30b:'Hemos bajado a 30 fps para que tu equipo o tu conexión no se ahoguen.',
+ /* audio */
+ o_sr:'Frecuencia de muestreo',o_ch:'Canales',o_abr:'Tasa de bits de audio (Pista 1)',v_stereo:'Estéreo',
+ x_sr:'El estándar de vídeo; evita desfases con cámara y micro.',x_ch:'Lo que esperan todas las plataformas.',x_abr:'En Salida › Audio. Sonido limpio dentro de lo que aceptan las plataformas.',
+ x_micsr:'Pon tu micro también a 48 kHz en el sistema para evitar chasquidos.',o_micsr:'Micro en el sistema',
+ /* grabación */
+ norec:'Has dicho que no grabas mientras emites: puedes saltarte esta pestaña. Si quieres guardar los directos, activa el guardado automático de VODs en tu plataforma.',
+ o_rtype:'Tipo',v_std:'Estándar',o_rpath:'Ruta de grabación',v_rpath:'Una carpeta en tu disco SSD',o_rfmt:'Formato de grabación',v_hmp4:'MP4 híbrido (.mp4)',o_renc:'Codificador de vídeo',v_usestream:'(Usar codificador de emisión)',o_rq:'Calidad',
+ x_rpath:'Un disco mecánico puede no dar abasto y provocar tirones.',x_hmp4:'Si OBS se cierra de golpe no pierdes el vídeo, y se abre en cualquier editor.',
+ x_rshare:'Graba con los mismos ajustes del directo para no cargar más tu equipo.',x_rhevc:'HEVC ocupa casi la mitad que H.264 con la misma calidad.',x_rh264:'Codificador de tu gráfica, separado del directo.',
+ x_rq:'Calidad constante: cada escena recibe lo que necesita. Más bajo = más calidad y archivos más grandes.',x_rqvt:'Calidad constante en tu Mac. Más alto = más calidad.',
+ o_tracks:'Pistas de audio',x_tracks:'Si quieres editar micro, juego y música por separado, activa más pistas y asígnalas en Propiedades de audio avanzadas.',
+ /* avanzado */
+ o_prio:'Prioridad del proceso',v_above:'Superior a normal',x_prio:'Windows da prioridad a OBS cuando el juego exige mucho al procesador.',
+ o_cf:'Formato de color',x_cf:'El que esperan las plataformas.',o_cs:'Espacio de color',x_cs:'El estándar de la alta definición.',o_cr:'Rango de color',v_limited:'Limitado',x_cr:'Con rango completo los negros se ven grises en muchas pantallas.',
+ o_dyn:'Cambiar tasa de bits dinámicamente',x_dyn_w:'Si tu Wi-Fi se satura, OBS baja la calidad un momento en vez de cortar.',x_dyn_c:'Por cable no hace falta y la calidad será estable.',
+ o_netopt:'Optimizaciones de red',x_netopt:'Envía los datos de forma más eficiente en Windows.',
+ /* fuentes */
+ src_game:'Captura de juego',src_game_v:'Capturar ventana específica',src_game_x:'Captura solo el juego, sin notificaciones ni tu escritorio.',
+ src_win:'Captura de ventana',src_win_v:'Método: Windows 10 (1903 y posterior)',src_win_x:'Captura navegadores y apps aunque estén detrás de otras ventanas.',
+ sys_gm:'Modo de juego de Windows',sys_gm_x:'Configuración › Juegos › Modo de juego. Evita actualizaciones en mitad del directo.',
+ sys_xb:'Grabación en segundo plano (Xbox Game Bar)',sys_xb_x:'Configuración › Juegos › Capturas. Si no, Windows graba a la vez que OBS.',
+ sys_pw:'Plan de energía',sys_pw_v:'Alto rendimiento',sys_pw_x:'Evita que el equipo baje su velocidad para ahorrar.',
+ sys_lap:'Portátil con dos gráficas',sys_lap_v:'OBS en «Alto rendimiento»',sys_lap_x:'Configuración › Sistema › Pantalla › Gráficos. Si la captura sale en negro, pon OBS y el juego en la misma gráfica.',
+ sys_drv:'Controlador de la gráfica',sys_drv_v:'Actualizado',sys_drv_x:'Los controladores nuevos mejoran el codificador y corrigen fallos.',
+ mac_src:'Captura de pantalla de macOS',mac_src_v:'Aplicación o ventana',mac_src_x:'La forma nativa y eficiente de capturar en Mac.',
+ mac_perm:'Permiso de grabación de pantalla',mac_perm_x:'Ajustes del Sistema › Privacidad y seguridad. Sin él, OBS no ve nada.',
+ mac_aud:'Audio del sistema',mac_aud_v:'Captura de audio de macOS',mac_aud_x:'Desde macOS 13 se captura sin programas extra.',
+ mac_low:'Modo de bajo consumo',mac_low_x:'Ajustes del Sistema › Batería. Si está activo, el Mac se frena.',
+ lx_inst:'Instalación de OBS',lx_inst_v:'Flatpak de Flathub o PPA oficial',lx_inst_x:'Algunas versiones de las tiendas de las distros vienen recortadas.',
+ lx_src:'Captura de pantalla',lx_src_v:'PipeWire',lx_src_x:'La captura moderna, sobre todo en Wayland.',
+ lx_vk:'Juegos Vulkan / OpenGL',lx_vk_v:'Plugin obs-vkcapture',lx_vk_x:'Captura juegos con menos carga que la captura de pantalla.',
+ lx_nv:'Controlador de NVIDIA',lx_nv_v:'Propietario',lx_nv_x:'Sin él no tendrás NVENC.',
+ game_fps:'FPS del juego',game_fps_v:'Limítalos a tu monitor',game_fps_x:'Más FPS de los que muestra tu pantalla no se ven y le quitan a OBS la gráfica que necesita.',
+ /* consejos */
+ tip_wifi_t:'Pásate a cable si puedes',tip_wifi:'El Wi-Fi tiene microcortes que un test de velocidad no detecta. Por eso solo usamos el 60 % de tu subida.',
+ tip_up_t:'Subida muy justa',tip_up:'Con {up} Mbps cuesta emitir estable. Para 1080p a 60 fps lo cómodo son 10 Mbps de subida o más.',
+ tip_ram_t:'Libera memoria',tip_ram:'Cierra navegador, launchers y apps que no uses. Pasar a 16 GB es la mejora más barata para emitir.',
+ tip_sw_t:'Tu procesador hace todo el trabajo',tip_sw:'Sin codificador en la gráfica, el procesador juega y codifica a la vez. Si va a tirones, usa el preset superfast o baja a 720p.',
+ tip_multi_t:'Varias plataformas a la vez',tip_multi:'OBS emite a un solo destino de serie. Para varias a la vez usa el plugin gratuito Aitum Multistream (y Aitum Vertical para TikTok). Tu subida ya está repartida.',
+ tip_tt_t:'TikTok desde OBS',tip_tt:'Para emitir en TikTok desde OBS necesitas acceso a la clave de emisión de TikTok LIVE. Si usas TikTok LIVE Studio, este se configura solo.',
+ tip_av1_t:'Tu gráfica emite en AV1',tip_av1:'YouTube acepta AV1: misma calidad con bastante menos tasa de bits. Pruébalo si tu subida va justa.',
+ tip_enh_t:'Prueba la Emisión mejorada de Twitch',tip_enh:'En Ajustes › Emisión. Tu gráfica envía varias calidades a la vez y tus espectadores pueden elegir aunque no seas afiliado o partner. Gasta más subida y más gráfica: pruébalo antes.',
+ tip_1650_t:'Codificador de generación anterior',tip_1650:'La {gpu} lleva un codificador NVENC más antiguo que el de las GTX 1650 Super y 1660. Por eso usamos ajustes más ligeros.',
+ tip_rec_t:'Grabar y emitir a la vez',tip_rec:'Graba siempre en un SSD y deja espacio libre: una hora a buena calidad puede ocupar 10–20 GB.',
+ tip_unk_t:'¿No sabes tu gráfica?',tip_unk:'En Windows: Ctrl + Mayús + Esc › Rendimiento › GPU. En Mac: menú Apple › Acerca de este Mac. Con el modelo exacto el resultado será más fino.',
+ tip_ok_t:'Todo en orden',tip_ok:'Tu equipo va sobrado. Si quieres más nitidez, prueba un preajuste más alto y revisa las estadísticas.',
+ tip_fast_t:'Juegos con mucho movimiento',tip_fast:'Las escenas rápidas necesitan más tasa de bits. Si ves cuadritos, baja la resolución de salida antes que los FPS.',
+ pb_res:'Salida a {w}×{h}',pb_enc_nv:'Preajuste P4 y pasada única',pb_enc_amd:'Preajuste Velocidad',pb_enc_qsv:'Preajuste TU6',pb_enc_sw:'Preset superfast',pb_enc_vt:'Cierra apps pesadas y baja la salida',pb_filter:'Filtro de escalado Bilineal',pb_rec:'Graba con el codificador de emisión',pb_game:'Limita los FPS del juego a 60 y cierra lo que no uses',
+ txt_head:'OPTIMIZA TU OBS V1.2 · by DarthPoti · codepoti.com',txt_for:'Ajustes recomendados',txt_vert:'TikTok vertical',txt_tips:'Consejos'
+},
+en:{
+ kicker:'Free tool by CodePoti',
+ ph_gpu:'Type your model, e.g. 4060, 6700 XT, Arc B580, M2…',ph_cpu:'Type your model, e.g. 5600X, 12400F, 7800X3D…',unk_gpu:'Not sure / my GPU isn’t listed',unk_cpu:'Not sure / my CPU isn’t listed',noresult:'No results: try just the model number',w_lap:'laptop',
+ gi_enc:'Video encoder: {e}',gi_none:'No video encoder: the CPU will encode (x264)',gi_cpu:['Entry-level CPU for gaming and streaming at once','Mid-range CPU: enough for streaming','Strong CPU: plenty of headroom'],gi_apple:'On Apple silicon Macs, the CPU is part of the chip.',
+ tip_noenc_t:'Your GPU has no encoder',tip_noenc:'The {gpu} can’t encode video, so we use x264 (CPU).',
+ tip_kepler_t:'OBS no longer uses your GPU’s encoder',tip_kepler:'Since OBS 31, NVENC doesn’t work on GTX 600 and 700 cards. That’s why we use x264 (CPU).',
+ tip_eol_t:'NVIDIA drivers at end of life',tip_eol:'NVIDIA stopped releasing new drivers for GTX 900 and 10 cards after the 580 series. Install the latest one available: OBS needs 570 or newer for NVENC.',
+ tip_lap_t:'Streaming on a laptop',tip_lap:'Keep it plugged in, on a hard surface or a cooling pad, and watch temperatures.',
+ tip_igpu_t:'Integrated graphics',tip_igpu:'It shares memory and power with the CPU. Fine for chatting and light games; for demanding games, drop the output to 720p.',
+ h1:'Optimize your <span>OBS</span>',
+ lede:'Tell us your hardware, your upload speed and where you stream. We instantly tell you what to set in every OBS tab so your stream looks sharp and your game stays smooth.',
+ b1:'Twitch · YouTube · Kick · TikTok',b2:'Windows, Mac and Linux',b3:'Made for OBS 30 or newer',
+ s1:'Your PC',s2:'Your connection',s3:'Your stream',
+ l_os:'System',l_ram:'RAM',l_gpu:'Graphics card',h_gpu:'Using a second PC? Enter the specs of the PC that streams.',
+ l_cpu:'Processor',l_mon:'Main display',l_up:'Upload speed (Mbps)',
+ h_up:'Run a speed test (for example on <a href="https://www.speedtest.net/" target="_blank" rel="noopener">speedtest.net</a>) and write down the lowest <b>upload</b> of a few runs.',
+ l_net:'How you connect',l_plat:'Where you stream (pick one or more)',l_type:'What you usually stream',l_prio:'What matters most',l_rec:'Do you record while streaming?',
+ os_win:'Windows',os_mac:'macOS',os_linux:'Linux',
+ ram8:'8 GB or less',ram16:'16 GB',ram32:'32 GB or more',
+ mon1080:'1920×1080 (Full HD)',mon1440:'2560×1440 (QHD)',mon2160:'3840×2160 (4K)',monuw:'3440×1440 (ultrawide)',monuw1080:'2560×1080 (ultrawide)',mon1610:'16:10 (1920×1200, laptop or Mac)',
+ net_cable:'Ethernet cable',net_wifi:'Wi-Fi',
+ p_twitch:'Twitch',p_youtube:'YouTube',p_kick:'Kick',p_tiktok:'TikTok (vertical)',
+ c_fast:'Fast games (shooters, racing)',c_game:'Other games',c_chat:'Just chatting / IRL',c_art:'Creative or screen',
+ pr_q:'Sharpest picture',pr_b:'Balanced',pr_s:'Smooth gameplay',
+ rec_no:'No',rec_yes:'Yes, I record too',
+ r_t:'Your recommended setup',r_score:'SCORE',
+ k_res:'Output',k_br:'Bitrate',k_enc:'Encoder',k_canvas:'Canvas',
+ v1:'Ready to go live',v1s:'Your PC and connection have plenty of headroom for this quality.',
+ v2:'Great, with small details',v2s:'It will work well. See below what lowers your score.',
+ v3:'Tight',v3s:'You can stream, but with little headroom. Follow the tips below.',
+ v4:'On the edge',v4s:'We lowered the quality so your stream does not drop.',
+ use:'The stream will use {pct}% of your upload{multi}',multi:' (split across {n} streams)',
+ lim_plat:'{p} sets the limit, not your connection: no need for more.',lim_net:'Your upload sets the limit: we leave headroom to avoid drops.',
+ vert:'<b>TikTok (vertical):</b> {w}×{h} canvas at {fps} fps and {br} kbps.',
+ f_net_ok:'Plenty of upload',f_net_lim:'Your upload limits the quality',f_net_low:'Upload too low for a stable stream',
+ f_wifi:'Wi-Fi: a cable avoids micro-drops',f_cable:'Wired connection',
+ f_enc3:'Modern, efficient GPU encoder',f_enc2:'Decent GPU encoder',f_enc1:'Older GPU encoder',f_enc0:'No GPU encoder: the CPU does everything',
+ f_cpu_low:'CPU is tight for gaming and streaming at once',f_cpu_hi:'CPU with headroom',
+ f_ram8:'8 GB of RAM falls short',f_ram16:'16 GB is tight if you game and record',f_ram32:'Plenty of RAM',
+ f_multi:'Streaming to many platforms at once is demanding',
+ b_copy:'Copy settings',b_dl:'Download .txt',b_link:'Copy link',
+ to_copy:'Settings copied!',to_link:'Link copied! Save or share your setup',to_fail:'Could not copy',
+ d_t:'What to set in each OBS tab',
+ d_p:'In OBS open <b>File › Settings</b> (on Mac, <b>OBS › Settings</b>). Each tab here matches a part of that window. Changes in this calculator update instantly.',
+ tab_out:'Output › Streaming',tab_rec:'Output › Recording',tab_vid:'Video',tab_aud:'Audio',tab_adv:'Advanced',tab_src:'Sources & system',
+ t_t:'Tips for your setup',t_p:'Based on your choices, these make the biggest difference.',
+ m_t:'Check that everything runs smoothly',
+ m1_t:'5-minute test',
+ m1:['Do a test stream (Twitch has a bandwidth test mode, or set it private; on YouTube, use an unlisted stream).','In OBS open <b>View › Stats</b>.','<b>Frames missed due to network</b> above 1%: lower the bitrate by about 500 kbps or switch to cable.','<b>Skipped frames due to encoding lag</b>: the encoder can’t keep up. Apply plan B.','<b>Frames missed due to rendering lag</b>: the GPU is maxed out. Cap your game FPS.'],
+ m2_t:'Plan B if it stutters',
+ foot:'Guideline values based on the public guidelines of Twitch, YouTube, Kick, TikTok and OBS Studio. Unofficial tool: OBS Studio and the platforms are trademarks of their owners.',
+ o_mode:'Output Mode',o_enc:'Video Encoder',o_rescale:'Rescale Output',o_rc:'Rate Control',o_br:'Bitrate',o_key:'Keyframe Interval',o_preset:'Preset',o_tune:'Tuning',o_mp:'Multipass Mode',o_prof:'Profile',o_la:'Look-ahead',o_pvt:'Psycho Visual Tuning',o_bf:'B-Frames',o_cpu:'CPU Usage Preset',o_tu:'Target Usage / Preset',
+ adv:'Advanced',off:'Off',on:'On',high:'high',
+ x_mode:'At the very top of Output. Shows every encoder option.',
+ x_enc_hw:'Uses your GPU’s video chip: your game will barely notice.',x_enc_sw:'Your GPU can’t encode, so the CPU does it.',x_enc_mac:'Your Mac’s hardware encoder. The most efficient option.',x_enc_lnx:'On Linux, AMD and Intel GPUs encode through VA-API.',
+ x_rescale:'The final resolution is set in the Video tab, so you only change it in one place.',
+ x_rc:'Constant bitrate: what platforms ask for so the picture stays steady.',
+ x_br_plat:'The most {p} makes use of at this quality.',x_br_net:'What your upload allows, with a safety margin.',x_br_split:' Already split across your {n} streams.',
+ x_key:'2 seconds is what every platform asks for. With 0 (auto) the stream can look blurry.',
+ x_nv_p:'Higher number = better quality and more GPU work. This is the sweet spot for your PC.',x_nv_t:'Favors sharpness.',x_mp_on:'Looks at each frame twice and spreads quality better in busy scenes.',x_mp_off:'A single pass so the GPU works less.',
+ x_prof:'The most efficient profile every platform supports.',x_la:'Barely improves live video and adds load.',x_pvt:'Puts quality where the eye notices it.',x_bf:'Better compression with no noticeable delay.',x_bf_amd0:'Your AMD generation does not support H.264 B-frames.',
+ x_amd_p:'How hard the AMD encoder works on each frame.',x_tu:'How hard QuickSync works. TU4 is balanced; lower numbers give more quality.',
+ x_x264:'Slower = better quality, but the CPU also runs your game.',
+ v_quality:'Quality',v_bal:'Balanced',v_speed:'Speed',v_hq:'High Quality',v_mp2:'Two Passes (Quarter Resolution)',v_mp1:'Single Pass',
+ o_base:'Base (Canvas) Resolution',o_out:'Output (Scaled) Resolution',o_filter:'Downscale Filter',o_fps:'Common FPS Values',
+ x_base:'Matches your display, so captures fit without moving them.',x_base4k:'A 4K canvas makes OBS work hard and nobody sees the difference live. 2560×1440 looks just as good. Fit captures with right-click › Transform › Fit to screen.',x_base4kq:'Your GPU can handle a 4K canvas and you asked for the sharpest picture.',x_baseuw:'Platforms stream in 16:9. This canvas avoids black bars; reposition the capture with right-click › Transform.',x_base1610:'Platforms stream in 16:9: your display resolution would add black bars. Fit the capture with right-click › Transform › Fit to screen.',x_basev:'You only stream on TikTok: build your scenes on a vertical canvas.',
+ x_out:'The best resolution your connection, your PC and {p} allow.',x_out936:'With Twitch’s 6000 kbps cap, 936p looks cleaner than 1080p in fast games.',
+ x_lanczos:'The sharpest when downscaling. Your GPU handles it easily.',x_bicubic:'Almost as sharp and lighter.',x_nofilter:'Canvas and output match: no scaling needed.',
+ x_fps60:'In games, 60 fps makes a big difference in smoothness.',x_fps30:'For chatting or calm content, 30 fps is enough and each frame gets more quality.',x_fps30b:'We dropped to 30 fps so your PC or connection is not overwhelmed.',
+ o_sr:'Sample Rate',o_ch:'Channels',o_abr:'Audio Bitrate (Track 1)',v_stereo:'Stereo',
+ x_sr:'The video standard; avoids drift with camera and mic.',x_ch:'What every platform expects.',x_abr:'In Output › Audio. Clean sound within what platforms accept.',
+ x_micsr:'Set your mic to 48 kHz in your system too, to avoid crackles.',o_micsr:'Mic in your system',
+ norec:'You said you don’t record while streaming: you can skip this tab. To keep your streams, turn on automatic VOD saving on your platform.',
+ o_rtype:'Type',v_std:'Standard',o_rpath:'Recording Path',v_rpath:'A folder on your SSD',o_rfmt:'Recording Format',v_hmp4:'Hybrid MP4 (.mp4)',o_renc:'Video Encoder',v_usestream:'(Use stream encoder)',o_rq:'Quality',
+ x_rpath:'A hard drive may not keep up and cause stutters.',x_hmp4:'If OBS crashes you don’t lose the video, and any editor opens it.',
+ x_rshare:'Records with your stream settings so your PC doesn’t work harder.',x_rhevc:'HEVC takes about half the space of H.264 at the same quality.',x_rh264:'Your GPU encoder, separate from the stream.',
+ x_rq:'Constant quality: each scene gets what it needs. Lower = better quality and bigger files.',x_rqvt:'Constant quality on your Mac. Higher = better quality.',
+ o_tracks:'Audio Tracks',x_tracks:'To edit mic, game and music separately, enable more tracks and assign them in Advanced Audio Properties.',
+ o_prio:'Process Priority',v_above:'Above Normal',x_prio:'Windows gives OBS priority when your game pushes the CPU hard.',
+ o_cf:'Color Format',x_cf:'What platforms expect.',o_cs:'Color Space',x_cs:'The HD standard.',o_cr:'Color Range',v_limited:'Limited',x_cr:'With Full range, blacks look grey on many screens.',
+ o_dyn:'Dynamically change bitrate',x_dyn_w:'If your Wi-Fi gets congested, OBS lowers quality for a moment instead of dropping.',x_dyn_c:'Not needed on cable, and quality stays steady.',
+ o_netopt:'Network optimizations',x_netopt:'Sends data more efficiently on Windows.',
+ src_game:'Game Capture',src_game_v:'Capture specific window',src_game_x:'Captures only the game, no notifications or desktop.',
+ src_win:'Window Capture',src_win_v:'Method: Windows 10 (1903 and up)',src_win_x:'Captures browsers and apps even behind other windows.',
+ sys_gm:'Windows Game Mode',sys_gm_x:'Settings › Gaming › Game Mode. Avoids updates in the middle of a stream.',
+ sys_xb:'Background recording (Xbox Game Bar)',sys_xb_x:'Settings › Gaming › Captures. Otherwise Windows records alongside OBS.',
+ sys_pw:'Power plan',sys_pw_v:'High performance',sys_pw_x:'Stops your PC from slowing down to save power.',
+ sys_lap:'Laptop with two GPUs',sys_lap_v:'OBS on “High performance”',sys_lap_x:'Settings › System › Display › Graphics. If the capture is black, put OBS and the game on the same GPU.',
+ sys_drv:'GPU driver',sys_drv_v:'Up to date',sys_drv_x:'New drivers improve the encoder and fix bugs.',
+ mac_src:'macOS Screen Capture',mac_src_v:'Application or window',mac_src_x:'The native, efficient way to capture on Mac.',
+ mac_perm:'Screen recording permission',mac_perm_x:'System Settings › Privacy & Security. Without it, OBS sees nothing.',
+ mac_aud:'System audio',mac_aud_v:'macOS Audio Capture',mac_aud_x:'Since macOS 13 no extra apps are needed.',
+ mac_low:'Low Power Mode',mac_low_x:'System Settings › Battery. When on, your Mac slows down.',
+ lx_inst:'OBS install',lx_inst_v:'Flathub Flatpak or official PPA',lx_inst_x:'Some distro store builds ship with features removed.',
+ lx_src:'Screen capture',lx_src_v:'PipeWire',lx_src_x:'Modern capture, especially on Wayland.',
+ lx_vk:'Vulkan / OpenGL games',lx_vk_v:'obs-vkcapture plugin',lx_vk_x:'Captures games with less load than screen capture.',
+ lx_nv:'NVIDIA driver',lx_nv_v:'Proprietary',lx_nv_x:'Without it you won’t get NVENC.',
+ game_fps:'Game FPS',game_fps_v:'Cap them to your monitor',game_fps_x:'FPS above what your display shows are wasted and steal GPU time OBS needs.',
+ tip_wifi_t:'Switch to cable if you can',tip_wifi:'Wi-Fi has micro-drops a speed test won’t catch. That’s why we only use 60% of your upload.',
+ tip_up_t:'Very tight upload',tip_up:'With {up} Mbps a stable stream is hard. For 1080p at 60 fps, 10 Mbps upload or more is comfortable.',
+ tip_ram_t:'Free up memory',tip_ram:'Close browsers, launchers and apps you don’t use. Going to 16 GB is the cheapest upgrade for streaming.',
+ tip_sw_t:'Your CPU does all the work',tip_sw:'Without a GPU encoder, the CPU runs the game and encodes. If it stutters, use the superfast preset or drop to 720p.',
+ tip_multi_t:'Several platforms at once',tip_multi:'OBS streams to one destination out of the box. For several, use the free Aitum Multistream plugin (and Aitum Vertical for TikTok). Your upload is already split.',
+ tip_tt_t:'TikTok from OBS',tip_tt:'To stream to TikTok from OBS you need access to a TikTok LIVE stream key. If you use TikTok LIVE Studio, it configures itself.',
+ tip_av1_t:'Your GPU can stream AV1',tip_av1:'YouTube accepts AV1: same quality with a lot less bitrate. Try it if your upload is tight.',
+ tip_enh_t:'Try Twitch Enhanced Broadcasting',tip_enh:'In Settings › Stream. Your GPU sends several qualities at once so viewers can pick, even if you aren’t affiliate or partner. Uses more upload and GPU: test it first.',
+ tip_1650_t:'Previous-generation encoder',tip_1650:'The {gpu} has an older NVENC encoder than the GTX 1650 Super and 1660. That’s why we use lighter settings.',
+ tip_rec_t:'Recording while streaming',tip_rec:'Always record to an SSD and keep free space: an hour at good quality can take 10–20 GB.',
+ tip_unk_t:'Not sure what GPU you have?',tip_unk:'On Windows: Ctrl + Shift + Esc › Performance › GPU. On Mac: Apple menu › About This Mac. With the exact model, results get sharper.',
+ tip_ok_t:'All good',tip_ok:'Your PC has plenty of headroom. For more sharpness, try a higher preset and check the stats.',
+ tip_fast_t:'High-motion games',tip_fast:'Fast scenes need more bitrate. If you see blocky artifacts, lower the output resolution before the FPS.',
+ pb_res:'Output at {w}×{h}',pb_enc_nv:'Preset P4 and single pass',pb_enc_amd:'Speed preset',pb_enc_qsv:'Preset TU6',pb_enc_sw:'superfast preset',pb_enc_vt:'Close heavy apps and lower the output',pb_filter:'Bilinear downscale filter',pb_rec:'Record with the stream encoder',pb_game:'Cap your game at 60 FPS and close what you don’t use',
+ txt_head:'OPTIMIZE YOUR OBS V1.2 · by DarthPoti · codepoti.com',txt_for:'Recommended settings',txt_vert:'TikTok vertical',txt_tips:'Tips'
+}};
+
+let L='es';
+function t(k,v){let s=(T[L][k]!==undefined?T[L][k]:T.es[k]);if(s===undefined)return k;if(v)for(const n in v)s=s.split('{'+n+'}').join(v[n]);return s}
+const fmt=n=>Math.round(n).toLocaleString(L==='es'?'es-ES':'en-US');
+
+/* ---------- Datos técnicos ---------- */
+/* ---------- Base de datos de componentes (by DarthPoti) ----------
+   GPU: e=codificador (nvenc|amf|qsv|vt|none), t=nivel 0-3, a=AV1, h=HEVC, b=B-frames H.264 (AMD), l=portátil, i=integrada, f=aviso especial
+   CPU: t=nivel 0 básico,1 medio,2 potente */
+const GPU={},GPUG=[],CPU={},CPUG=[];
+const slug=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function G(group,prefix,models,attr){const ids=[];for(const m of models){const [name,extra]=Array.isArray(m)?m:[m,{}];const full=prefix+name;const id=slug(full+(attr.l?' laptop':''));GPU[id]=Object.assign({n:full,g:group},attr,extra);ids.push(id)}GPUG.push([group,ids])}
+function C(group,prefix,tiers,extra){const ids=[];for(const tk of [2,1,0])for(const m of (tiers[tk]||[])){const full=prefix+m;const id=slug(full);CPU[id]=Object.assign({n:full,g:group,t:tk},extra||{});ids.push(id)}CPUG.push([group,ids])}
+const NV={e:'nvenc',v:'nv',h:1},AMD={e:'amf',v:'amd',h:1},INT={e:'qsv',v:'intel',h:1};
+/* NVIDIA sobremesa */
+G('NVIDIA GeForce RTX 50','NVIDIA GeForce RTX ',['5090','5080','5070 Ti','5070','5060 Ti 16 GB','5060 Ti 8 GB','5060','5050'],{...NV,t:3,a:1});
+G('NVIDIA GeForce RTX 40','NVIDIA GeForce RTX ',['4090','4080 Super','4080','4070 Ti Super','4070 Ti','4070 Super','4070','4060 Ti 16 GB','4060 Ti 8 GB','4060'],{...NV,t:3,a:1});
+G('NVIDIA GeForce RTX 30','NVIDIA GeForce RTX ',['3090 Ti','3090','3080 Ti','3080 12 GB','3080 10 GB','3070 Ti','3070','3060 Ti','3060 12 GB','3060 8 GB','3050 8 GB','3050 6 GB'],{...NV,t:2});
+G('NVIDIA GeForce RTX 20','NVIDIA GeForce RTX ',['2080 Ti','2080 Super','2080','2070 Super','2070','2060 Super','2060 12 GB','2060'],{...NV,t:2});
+G('NVIDIA GeForce GTX 16','NVIDIA GeForce GTX ',['1660 Ti','1660 Super','1660','1650 Super',['1650',{t:1,f:'v1650'}],['1630',{t:1,f:'v1650'}]],{...NV,t:2});
+G('NVIDIA GeForce GTX 10','NVIDIA GeForce ',['GTX 1080 Ti','GTX 1080','GTX 1070 Ti','GTX 1070','GTX 1060 6 GB','GTX 1060 3 GB','GTX 1050 Ti','GTX 1050',['GT 1030',{e:'none',t:0,h:0,f:'noenc'}]],{...NV,t:1,f:'eol'});
+G('NVIDIA GeForce GTX 900 / 700','NVIDIA GeForce GTX ',['980 Ti','980','970','960','950','750 Ti','750',['780 Ti',{e:'none',t:0,h:0,f:'kepler'}],['780',{e:'none',t:0,h:0,f:'kepler'}],['770',{e:'none',t:0,h:0,f:'kepler'}],['760',{e:'none',t:0,h:0,f:'kepler'}]],{...NV,t:1,h:0,f:'eol'});
+G('NVIDIA GeForce GTX 600','NVIDIA GeForce GTX ',['690','680','670','660 Ti','660','650 Ti','650'],{e:'none',v:'nv',t:0,f:'kepler'});
+/* NVIDIA portátil */
+G('NVIDIA RTX 50 / 40 (portátil)','NVIDIA GeForce RTX ',['5090','5080','5070 Ti','5070','5060','5050','4090','4080','4070','4060','4050'],{...NV,t:3,a:1,l:1});
+G('NVIDIA RTX 30 / 20 (portátil)','NVIDIA GeForce RTX ',['3080 Ti','3080','3070 Ti','3070','3060','3050 Ti','3050','2080 Super','2080','2070 Super','2070','2060'],{...NV,t:2,l:1});
+G('NVIDIA GTX / MX (portátil)','NVIDIA GeForce ',['GTX 1660 Ti',['GTX 1650 Ti',{t:1,f:'v1650'}],['GTX 1650',{t:1,f:'v1650'}],['GTX 1070',{t:1,f:'eol'}],['GTX 1060',{t:1,f:'eol'}],['GTX 1050 Ti',{t:1,f:'eol'}],['GTX 1050',{t:1,f:'eol'}],['MX 570',{e:'none',t:0,h:0,f:'noenc'}],['MX 550',{e:'none',t:0,h:0,f:'noenc'}],['MX 450',{e:'none',t:0,h:0,f:'noenc'}],['MX 350',{e:'none',t:0,h:0,f:'noenc'}],['MX 250',{e:'none',t:0,h:0,f:'noenc'}],['MX 150',{e:'none',t:0,h:0,f:'noenc'}]],{...NV,t:2,l:1});
+/* AMD sobremesa */
+G('AMD Radeon RX 9000','AMD Radeon RX ',['9070 XT','9070','9070 GRE','9060 XT 16 GB','9060 XT 8 GB','9060'],{...AMD,t:3,a:1,b:1});
+G('AMD Radeon RX 7000','AMD Radeon RX ',['7900 XTX','7900 XT','7900 GRE','7800 XT','7700 XT','7700','7650 GRE','7600 XT','7600'],{...AMD,t:3,a:1,b:1});
+G('AMD Radeon RX 6000','AMD Radeon RX ',['6950 XT','6900 XT','6800 XT','6800','6750 XT','6750 GRE','6700 XT','6700','6650 XT','6600 XT','6600',['6500 XT',{e:'none',t:0,h:0,f:'noenc'}],['6400',{e:'none',t:0,h:0,f:'noenc'}]],{...AMD,t:2});
+G('AMD Radeon RX 5000','AMD Radeon RX ',['5700 XT','5700','5600 XT','5600','5500 XT','5300'],{...AMD,t:2});
+G('AMD Radeon Vega / RX 500 / RX 400','AMD Radeon ',['VII','RX Vega 64','RX Vega 56','RX 590','RX 580','RX 570','RX 560','RX 550','RX 480','RX 470','RX 460'],{...AMD,t:1});
+G('AMD Radeon R9 / R7','AMD Radeon ',['R9 Fury X','R9 Fury','R9 390X','R9 390','R9 380X','R9 380','R9 290X','R9 290','R9 280X','R7 370','R7 360'],{...AMD,t:1,h:0});
+/* AMD portátil */
+G('AMD Radeon RX (portátil)','AMD Radeon RX ',['7900M','7800M','7700S','7600M XT','7600M','7600S',['6850M XT',{t:2,a:0,b:0}],['6800M',{t:2,a:0,b:0}],['6800S',{t:2,a:0,b:0}],['6700M',{t:2,a:0,b:0}],['6700S',{t:2,a:0,b:0}],['6650M',{t:2,a:0,b:0}],['6600M',{t:2,a:0,b:0}],['6600S',{t:2,a:0,b:0}],['6550M',{e:'none',t:0,h:0,a:0,b:0,f:'noenc'}],['6500M',{e:'none',t:0,h:0,a:0,b:0,f:'noenc'}],['6300M',{e:'none',t:0,h:0,a:0,b:0,f:'noenc'}],['5600M',{t:2,a:0,b:0}],['5500M',{t:2,a:0,b:0}]],{...AMD,t:3,a:1,b:1,l:1});
+/* AMD integradas */
+G('AMD Radeon integrada','AMD Radeon ',['8060S (Ryzen AI Max)','890M','880M','860M','780M','760M','740M',['680M',{t:1,a:0,b:0}],['660M',{t:1,a:0,b:0}],['610M',{t:1,a:0,b:0}],['Graphics (Ryzen 7000/8000/9000 de sobremesa)',{t:1,a:0,b:0}],['Vega 8 / 7 / 6 (Ryzen 2000-5000 G y portátil)',{t:1,a:0,b:0}],['Vega 3 (Athlon, Ryzen 3 básicos)',{t:1,a:0,b:0}]],{...AMD,t:2,a:1,b:1,i:1});
+/* Intel */
+G('Intel Arc (sobremesa)','Intel Arc ',['B580','B570','A770 16 GB','A770 8 GB','A750','A580','A380','A310'],{...INT,t:3,a:1});
+G('Intel Arc (portátil)','Intel Arc ',['A770M','A730M','A570M','A550M','A370M','A350M'],{...INT,t:3,a:1,l:1});
+G('Intel integrada','Intel ',['Arc B390 / B370 (Core Ultra serie 3)','Arc 140V / 130V (Core Ultra 200V)','Arc Graphics (Core Ultra 100H / 200H)',['Graphics (Core Ultra 200S de sobremesa)',{t:1}],['Iris Xe (11.ª a 13.ª gen, portátil)',{t:1,a:0}],['UHD 770 / 730 / 710 (12.ª a 14.ª gen)',{t:1,a:0}],['UHD 750 / 730 (11.ª gen)',{t:1,a:0}],['UHD 630 / 620 / 610 (8.ª a 10.ª gen)',{t:1,a:0}],['HD 630 / 620 / 530 / 520 (6.ª y 7.ª gen)',{t:1,a:0}],['UHD (Celeron, Pentium, N100, N200)',{t:1,a:0}]],{...INT,t:2,a:1,i:1});
+/* Apple */
+G('Apple','Apple ',['M5 Max','M5 Pro','M5','M4 Max','M4 Pro','M4','M3 Ultra','M3 Max','M3 Pro','M3','M2 Ultra','M2 Max','M2 Pro','M2','M1 Ultra','M1 Max','M1 Pro','M1',['Mac con Intel',{t:1,f:'intelmac'}]],{e:'vt',v:'apple',t:2,h:1,mac:1});
+/* Otra */
+GPU.unk={n:'',g:'',e:'none',t:0,v:'unk',f:'unk'};
+
+/* Procesadores */
+C('Intel Core Ultra 200S (sobremesa)','Intel Core Ultra ',{2:['9 285K','9 285','7 265K','7 265KF','7 265','7 265F','5 245K','5 245KF','5 235'],1:['5 225','5 225F']});
+C('Intel Core Ultra (portátil)','Intel Core Ultra ',{2:['X9 388H','X9 378H','X7 358H','9 386H','7 366H','9 285HX','9 275HX','7 255HX','9 285H','7 265H','7 255H','9 185H','7 165H','7 155H'],1:['7 365','5 335','5 332','5 325','5 322','5 225H','5 135H','5 125H','7 258V','7 256V','5 228V','5 226V','7 165U','7 155U','5 125U']});
+C('Intel Core 14.ª gen','Intel Core ',{2:['i9-14900KS','i9-14900K','i9-14900KF','i9-14900F','i9-14900','i7-14700K','i7-14700KF','i7-14700F','i7-14700','i5-14600K','i5-14600KF'],1:['i5-14600','i5-14500','i5-14400F','i5-14400'],0:['i3-14100F','i3-14100']});
+C('Intel Core 13.ª gen','Intel Core ',{2:['i9-13900KS','i9-13900K','i9-13900KF','i9-13900F','i9-13900','i7-13700K','i7-13700KF','i7-13700F','i7-13700','i5-13600K','i5-13600KF'],1:['i5-13600','i5-13500','i5-13400F','i5-13400'],0:['i3-13100F','i3-13100']});
+C('Intel Core 12.ª gen','Intel Core ',{2:['i9-12900KS','i9-12900K','i9-12900KF','i9-12900F','i9-12900','i7-12700K','i7-12700KF','i7-12700F','i7-12700','i5-12600K','i5-12600KF'],1:['i5-12600','i5-12500','i5-12400F','i5-12400'],0:['i3-12100F','i3-12100']});
+C('Intel Core 11.ª gen','Intel Core ',{2:['i9-11900K','i9-11900KF','i9-11900F','i9-11900','i7-11700K','i7-11700KF','i7-11700F','i7-11700'],1:['i5-11600K','i5-11600KF','i5-11600','i5-11500','i5-11400F','i5-11400']});
+C('Intel Core 10.ª gen','Intel Core ',{2:['i9-10900K','i9-10900KF','i9-10900F','i9-10900','i9-10850K','i7-10700K','i7-10700KF','i7-10700F','i7-10700'],1:['i5-10600K','i5-10600KF','i5-10600','i5-10500','i5-10400F','i5-10400'],0:['i3-10105F','i3-10100F','i3-10100']});
+C('Intel Core 9.ª y 8.ª gen','Intel Core ',{2:['i9-9900KS','i9-9900K','i9-9900KF','i9-9900','i7-9700K','i7-9700KF','i7-9700F','i7-9700'],1:['i5-9600K','i5-9600KF','i5-9500','i5-9400F','i5-9400','i7-8700K','i7-8700','i5-8600K','i5-8500','i5-8400'],0:['i3-9100F','i3-9100','i3-8100']});
+C('Intel Core 7.ª gen o anterior','Intel Core ',{0:['i7-7700K','i7-7700','i5-7600K','i5-7500','i5-7400','i3-7100','i7-6700K','i7-6700','i5-6600K','i5-6500','i5-6400','i7-4790K','i7-4770K','i5-4690K','i5-4590','i5-4460','i7-3770K','i5-3570K']});
+C('Intel Core (portátil)','Intel Core ',{2:['i9-14900HX','i7-14700HX','i7-14650HX','i5-14500HX','i5-14450HX','i9-13980HX','i9-13900HX','i7-13700HX','i7-13650HX','i5-13500HX','i5-13450HX','i9-13900H','i7-13700H','i7-13620H','i5-13500H','i9-12900HX','i9-12900H','i7-12800H','i7-12700H','i7-12650H','i9-11980HK','i9-11900H','i7-11800H','i7-10875H','i7-10870H','i9-9980HK'],1:['i5-13420H','i5-12500H','i5-12450H','i7-1365U','i7-1355U','i5-1345U','i5-1335U','i7-1260P','i7-1255U','i5-1240P','i5-1235U','i5-11400H','i5-11260H','i7-10750H','i7-9750H','i7-8750H'],0:['i3-1315U','i3-1215U','i7-1185G7','i7-1165G7','i5-1145G7','i5-1135G7','i3-1115G4','i5-10300H','i7-10510U','i5-10210U','i7-1065G7','i5-1035G1','i5-9300H','i5-8300H','i7-8550U','i5-8250U']});
+C('Intel Celeron / Pentium / N','Intel ',{0:['N100','N200','N95','N305','Pentium Gold G7400','Pentium Gold G6400','Celeron G6900','Celeron N4500','Celeron N4020']});
+C('AMD Ryzen 9000','AMD Ryzen ',{2:['9 9950X3D','9 9950X','9 9900X3D','9 9900X','7 9850X3D','7 9800X3D','7 9700X'],1:['5 9600X','5 9600']});
+C('AMD Ryzen 7000 / 8000','AMD Ryzen ',{2:['9 7950X3D','9 7950X','9 7900X3D','9 7900X','9 7900','7 7800X3D','7 7700X','7 7700','7 8700G','7 8700F'],1:['5 7600X3D','5 7600X','5 7600','5 7500F','5 7400F','5 8600G','5 8500G','5 8400F'],0:['3 8300G']});
+C('AMD Ryzen 5000 / 4000','AMD Ryzen ',{2:['9 5950X','9 5900XT','9 5900X','7 5800X3D','7 5800XT','7 5800X','7 5700X3D','7 5700X','7 5700G','7 5700'],1:['5 5600X3D','5 5600XT','5 5600X','5 5600','5 5600G','5 5600GT','5 5600T','5 5500','5 5500GT','5 4600G','5 4500'],0:['3 5300G','3 4100']});
+C('AMD Ryzen 3000','AMD Ryzen ',{2:['9 3950X','9 3900XT','9 3900X','9 3900','7 3800XT','7 3800X','7 3700X'],1:['5 3600XT','5 3600X','5 3600','5 3500X'],0:['5 3400G','3 3300X','3 3200G','3 3100']});
+C('AMD Ryzen 2000 / 1000','AMD Ryzen ',{1:['7 2700X','7 2700','5 2600X','5 2600','7 1800X','7 1700X','7 1700','5 1600X','5 1600'],0:['5 2400G','3 2200G','5 1500X','5 1400','3 1300X','3 1200']});
+C('AMD Ryzen (portátil)','AMD Ryzen ',{2:['AI Max+ 395','AI Max+ 392','AI Max+ 388','AI Max 390','AI Max 385','AI 9 HX 375','AI 9 HX 370','AI 9 365','AI 7 350','9 8945HS','7 8845HS','7 8840HS','7 8840U','9 7945HX','9 7845HX','9 7940HS','7 7840HS','7 7840U','7 7735HS','7 7735H','7 7730U','9 6900HX','7 6800H','7 6800HS','7 6800U','9 5900HX','7 5800H','7 5800HS','7 5800U','7 5700U','7 4800H','7 4800HS'],1:['AI 5 340','5 8645HS','5 8640HS','5 8640U','5 7640HS','5 7640U','5 7535HS','5 7530U','5 6600H','5 6600U','5 5600H','5 5600U','5 5500U','7 4700U','5 4600H','5 4600U','5 4500U'],0:['5 7520U','3 7320U','7 3750H','7 3700U','5 3550H','5 3500U']});
+C('Apple','Apple ',{2:['M5 Max','M5 Pro','M4 Max','M4 Pro','M3 Ultra','M3 Max','M3 Pro','M2 Ultra','M2 Max','M2 Pro','M1 Ultra','M1 Max','M1 Pro'],1:['M5','M4','M3','M2','M1','Mac con Intel Core i7 / i9'],0:['Mac con Intel Core i3 / i5']});
+CPU.unk={n:'',g:'',t:1};
+
+const HSTEPS=[1440,1080,936,720,480];
+const WOF={1440:2560,1080:1920,936:1664,720:1280,480:854};
+// kbps mínimos para que cada resolución se vea limpia en H.264 (contenido normal)
+const NEED={60:{1440:9000,1080:6000,936:4500,720:3000,480:1500},30:{1440:6000,1080:4000,936:3200,720:2000,480:1000}};
+// techo útil en YouTube (dentro de su rango recomendado para H.264)
+const YTCAP={60:{1440:18000,1080:12000,936:10000,720:7500,480:3000},30:{1440:13000,1080:9000,936:7500,720:6000,480:2500}};
+const CAP={twitch:6000,kick:8000,tiktok:6000};
+const PN={twitch:'Twitch',youtube:'YouTube',kick:'Kick',tiktok:'TikTok'};
+
+const S={os:'win',ram:'16',gpu:'nvidia-geforce-rtx-4060',cpu:'amd-ryzen-5-5600',mon:'1080',up:10,net:'cable',plat:['twitch'],type:'game',prio:'b',rec:'no'};
+
+/* ---------- Construcción del formulario ---------- */
+function opts(sel,list){const el=$(sel);el.innerHTML=list.map(k=>`<option value="${k[0]}">${t(k[1])}</option>`).join('');el.value=S[sel]}
+function chips(id,list,multi){const el=$(id);el.innerHTML=list.map(k=>`<label><input type="${multi?'checkbox':'radio'}" name="${id}" value="${k[0]}"><span>${t(k[1])}</span></label>`).join('');
+ el.querySelectorAll('input').forEach(i=>{i.checked=multi?S[id].includes(i.value):S[id]===i.value})}
+const TRN=[['(portátil)','(laptop)'],['portátil','laptop'],['de sobremesa','desktop'],['(sobremesa)','(desktop)'],['sobremesa','desktop'],['integrada','integrated'],['Mac con Intel','Intel Mac'],['.ª gen','th gen'],['.ª a ','th to '],['.ª y ','th and '],['o anterior','or older'],['serie 3','Series 3'],[' y ',' and '],['básicos','entry-level'],['con ','with ']];
+function trName(x){if(L!=='en')return x;for(const [a,b] of TRN)x=x.split(a).join(b);return x}
+const norm=x=>x.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+function nameOf(key,id){const D=key==='gpu'?GPU:CPU;if(id==='unk'||!D[id])return t('unk_'+key);return trName(D[id].n)+(D[id].l?' · '+t('w_lap'):'')}
+function combo(key,D,GR){
+ const inp=$(key),ul=$('l_'+key);let act=-1,lis=[];
+ const close=()=>{ul.hidden=true;inp.setAttribute('aria-expanded','false');act=-1};
+ function render(q){
+  const toks=norm(q).split(' ').filter(Boolean),cq=norm(q).replace(/ /g,'');let h='';lis=[];
+  for(const [g,ids] of GR){const m=ids.filter(id=>{const hay=norm(D[id].n+' '+g+(D[id].l||/portátil/.test(g)?' laptop portatil':'')+(/sobremesa/.test(g)?' desktop':''));const ws=hay.split(' ');return !toks.length||toks.every(w=>/^\d{1,2}$/.test(w)?ws.includes(w):ws.some(x=>x.startsWith(w)))||norm(D[id].n).replace(/ /g,'').includes(cq)});
+   if(!m.length)continue;h+=`<li class="grp" role="presentation">${esc(trName(g))}</li>`;for(const id of m){lis.push(id);h+=`<li role="option" id="o_${key}_${id}" data-id="${id}" aria-selected="${id===S[key]}">${esc(nameOf(key,id))}</li>`}}
+  if(!lis.length)h+=`<li class="none" role="presentation">${esc(t('noresult'))}</li>`;
+  lis.push('unk');h+=`<li class="grp" role="presentation">—</li><li role="option" id="o_${key}_unk" data-id="unk" aria-selected="${S[key]==='unk'}">${esc(t('unk_'+key))}</li>`;
+  ul.innerHTML=h;act=-1;
+ }
+ const open=q=>{render(q);ul.hidden=false;inp.setAttribute('aria-expanded','true');const sel=ul.querySelector('[aria-selected=true]');if(sel&&!q)sel.scrollIntoView({block:'center'})};
+ function mark(i){const all=ul.querySelectorAll('li[data-id]');all.forEach(l=>l.classList.remove('act'));act=Math.max(0,Math.min(all.length-1,i));const el=all[act];if(el){el.classList.add('act');el.scrollIntoView({block:'nearest'});inp.setAttribute('aria-activedescendant',el.id)}}
+ function pick(id){S[key]=id;inp.value=nameOf(key,id);close();onPick(key);paint()}
+ inp.placeholder=t('ph_'+key);inp.value=nameOf(key,S[key]);
+ inp.onfocus=()=>{inp.select();open('')};inp.onclick=()=>{if(ul.hidden)open('')};
+ inp.oninput=()=>open(inp.value);
+ inp.onkeydown=e=>{if(e.key==='ArrowDown'){e.preventDefault();if(ul.hidden)open('');mark(act+1)}else if(e.key==='ArrowUp'){e.preventDefault();mark(act-1)}else if(e.key==='Enter'){e.preventDefault();const all=ul.querySelectorAll('li[data-id]');const el=all[act>=0?act:0];if(el&&!ul.hidden)pick(el.dataset.id)}else if(e.key==='Escape'){close();inp.value=nameOf(key,S[key])}};
+ inp.onblur=()=>setTimeout(()=>{close();inp.value=nameOf(key,S[key])},150);
+ ul.onmousedown=e=>{e.preventDefault();const li=e.target.closest('li[data-id]');if(li)pick(li.dataset.id)};
+}
+function onPick(key){const g=GPU[S.gpu]||GPU.unk;if(key==='gpu'&&g.mac){S.os='mac';$('os').value='mac'}}
+function infoLines(){
+ const g=GPU[S.gpu]||GPU.unk;const E={nvenc:'NVIDIA NVENC',amf:'AMD AMF',qsv:'Intel QuickSync',vt:'Apple VideoToolbox'};
+ let gi='';if(S.gpu!=='unk'){gi=g.e==='none'?t('gi_none'):t('gi_enc',{e:E[g.e]+' · H.264'+(g.h?' · HEVC':'')+(g.a?' · AV1':'')})}
+ $('gpuinfo').innerHTML=gi?`<span class="gi">${esc(gi)}</span>`:'';
+ const apple=g.mac&&g.f!=='intelmac'&&S.os==='mac';
+ $('c_cpu').hidden=apple;$('cpuinfo').innerHTML=apple?esc(t('gi_apple')):(S.cpu!=='unk'?`<span class="gi">${esc(t('gi_cpu')[CPU[S.cpu].t])}</span>`:'');
+}
+function buildForm(){
+ opts('os',[['win','os_win'],['mac','os_mac'],['linux','os_linux']]);
+ opts('ram',[['8','ram8'],['16','ram16'],['32','ram32']]);
+ combo('gpu',GPU,GPUG);combo('cpu',CPU,CPUG);
+ opts('mon',[['1080','mon1080'],['1440','mon1440'],['2160','mon2160'],['uw','monuw'],['uw1080','monuw1080'],['1610','mon1610']]);
+ opts('net',[['cable','net_cable'],['wifi','net_wifi']]);
+ $('up').value=S.up;
+ chips('plat',[['twitch','p_twitch'],['youtube','p_youtube'],['kick','p_kick'],['tiktok','p_tiktok']],true);
+ chips('type',[['fast','c_fast'],['game','c_game'],['chat','c_chat'],['art','c_art']]);
+ chips('prio',[['q','pr_q'],['b','pr_b'],['s','pr_s']]);
+ chips('rec',[['no','rec_no'],['yes','rec_yes']]);
+}
+function readForm(){
+ ['os','ram','mon','net'].forEach(k=>S[k]=$(k).value);
+ S.up=Math.max(0.5,parseFloat(String($('up').value).replace(',','.'))||0.5);
+ S.plat=[...document.querySelectorAll('#plat input:checked')].map(i=>i.value);
+ if(!S.plat.length){S.plat=['twitch'];document.querySelector('#plat input[value=twitch]').checked=true}
+ ['type','prio','rec'].forEach(k=>{const c=document.querySelector(`#${k} input:checked`);if(c)S[k]=c.value});
+}
+
+/* ---------- Cálculo ---------- */
+function calc(){
+ const g=GPU[S.gpu]||GPU.unk, r={};
+ // codificador según sistema
+ let enc=g.e;
+ if(S.os==='mac')enc='vt';
+ else if(enc==='vt')enc='none';
+ if(S.os==='linux'&&(enc==='amf'||enc==='qsv'))enc='vaapi';
+ if(enc==='none')enc='x264';
+ r.enc=enc;
+ const appleChip=g.mac&&g.f!=='intelmac';
+ const cpuT=appleChip&&S.os==='mac'?(/Pro|Max|Ultra/.test(g.n)?2:1):(CPU[S.cpu]||CPU.unk).t;
+ r.cpuT=cpuT;
+ let et=enc==='x264'?Math.max(0,cpuT):(S.os==='mac'?(appleChip?(/Max|Ultra/.test(g.n)?3:2):1):g.t);
+ if(enc==='vaapi')et=Math.min(et,2);
+ r.et=et;
+ r.streams=S.plat.length;
+ const horiz=S.plat.filter(p=>p!=='tiktok');
+ r.horiz=horiz;
+ const safe=S.net==='wifi'?0.6:0.75;
+ r.audio=160;
+ const share=S.up*1000*safe/r.streams;
+ const budget=Math.max(0,share-r.audio);
+ r.budget=budget;
+ const fast=S.type==='fast', gamey=fast||S.type==='game';
+ let fps=gamey?60:30;
+ if(et===0&&enc==='x264'&&cpuT<2)fps=30;
+ // resolución máxima por equipo
+ let maxH=et>=3?1440:et===2?1080:et===1?936:720;
+ if(enc==='x264'&&cpuT===2)maxH=Math.max(maxH,936);
+ if(g.i&&gamey)maxH=Math.min(maxH,720);
+ if(S.prio==='s')maxH=HSTEPS[Math.min(4,HSTEPS.indexOf(maxH)+1)];
+ // lienzo
+ const can={'1080':[1920,1080],'1440':[2560,1440],'2160':[2560,1440],'uw':[2560,1440],'uw1080':[1920,1080],'1610':[1920,1080]}[S.mon];
+ r.canNote=S.mon==='2160'?'x_base4k':S.mon==='uw'||S.mon==='uw1080'?'x_baseuw':S.mon==='1610'?'x_base1610':'x_base';
+ if(S.mon==='2160'&&et>=3&&S.prio==='q'&&enc!=='x264'){can[0]=3840;can[1]=2160;r.canNote='x_base4kq'}
+ r.can=can;
+ maxH=Math.min(maxH,can[1]);
+ if(S.prio!=='q')maxH=Math.min(maxH,1080); // 1440 solo si se pide máxima nitidez
+ function capFor(h,f){let c=Infinity;for(const p of horiz)c=Math.min(c,p==='youtube'?YTCAP[f][h]:CAP[p]);return c}
+ if(horiz.length){
+  let pick=null;
+  const fpsList=fps===60?[60,30]:[30];
+  for(const f of fpsList){
+   for(const h of HSTEPS){
+    if(h>maxH)continue;
+    const need=NEED[f][h]*(fast&&f===60?1.15:1);
+    const room=Math.min(budget,capFor(h,f));
+    if(need<=room){pick={h,f};break}
+   }
+   if(pick&&(pick.h>=720||f===30))break;
+   if(pick&&f===60&&pick.h<720){pick=null}
+  }
+  if(!pick)pick={h:480,f:30};
+  r.h=pick.h;r.w=WOF[pick.h];r.fps=pick.f;r.fpsDropped=gamey&&pick.f===30;
+  const cap=capFor(r.h,r.fps);
+  r.br=Math.max(800,Math.floor(Math.min(budget,cap)/100)*100);
+  r.limitedBy=cap<=budget?'plat':'net';
+  r.capPlat=horiz.reduce((a,p)=>{const c=p==='youtube'?YTCAP[r.fps][r.h]:CAP[p];return c<a.c?{c,p}:a},{c:Infinity,p:horiz[0]}).p;
+ }
+ if(S.plat.includes('tiktok')){
+  const vb=Math.min(budget,CAP.tiktok), big=vb>=4000&&et>=2;
+  r.vt={w:big?1080:720,h:big?1920:1280,fps:(gamey&&et>=2&&vb>=4500)?60:30};
+  r.vt.br=Math.max(800,Math.floor(Math.min(vb,big?6000:4000)/100)*100);
+ }
+ // uso de subida
+ const total=(r.br||0)*(horiz.length)+(r.vt?r.vt.br:0)+r.audio*r.streams;
+ r.usePct=Math.round(total/(S.up*1000)*100);
+ // nota y factores
+ let sc=100;const fx=[];
+ if(budget<2500){sc-=budget<1500?50:30;fx.push(['f_net_low',0])}
+ else if(horiz.length&&r.limitedBy==='net'){sc-=12;fx.push(['f_net_lim',0])}
+ else fx.push(['f_net_ok',1]);
+ if(S.net==='wifi'){sc-=10;fx.push(['f_wifi',0])}else fx.push(['f_cable',1]);
+ if(enc==='x264'){sc-=cpuT===2?12:22;fx.push(['f_enc0',0])}
+ else if(et>=3)fx.push(['f_enc3',1]);
+ else if(et===2)fx.push(['f_enc2',1]);
+ else{sc-=10;fx.push(['f_enc1',0])}
+ if(cpuT===0){sc-=gamey?12:6;fx.push(['f_cpu_low',0])}else if(cpuT===2)fx.push(['f_cpu_hi',1]);
+ if(S.ram==='8'){sc-=14;fx.push(['f_ram8',0])}
+ else if(S.ram==='16'&&S.rec==='yes'&&gamey){sc-=4;fx.push(['f_ram16',0])}
+ else if(S.ram==='32')fx.push(['f_ram32',1]);
+ if(r.streams>=3){sc-=8;fx.push(['f_multi',0])}
+ r.score=Math.max(8,Math.min(100,sc));r.fx=fx;
+ return r;
+}
+
+/* ---------- Filas por pestaña ---------- */
+function encLabel(r){return {nvenc:'NVIDIA NVENC H.264',amf:'AMD HW H.264 (AVC)',qsv:'QuickSync H.264',vt:'Apple VT H.264 Hardware Encoder',vaapi:'FFmpeg VAAPI H.264',x264:'x264'}[r.enc]}
+function platsTxt(r){return r.horiz.map(p=>PN[p]).join(' + ')||'TikTok'}
+function rowsOut(r){
+ const m=r.horiz.length?{w:r.w,h:r.h,br:r.br}:{w:r.vt.w,h:r.vt.h,br:r.vt.br};
+ const why=r.horiz.length?(r.limitedBy==='plat'?t('x_br_plat',{p:PN[r.capPlat]}):t('x_br_net')+(r.streams>1?t('x_br_split',{n:r.streams}):'')):t('x_br_net');
+ const R=[[t('o_mode'),t('adv'),t('x_mode')],
+  [t('o_enc'),encLabel(r),r.enc==='x264'?t('x_enc_sw'):r.enc==='vt'?t('x_enc_mac'):r.enc==='vaapi'?t('x_enc_lnx'):t('x_enc_hw')],
+  [t('o_rescale'),t('off'),t('x_rescale')],
+  [t('o_rc'),'CBR',t('x_rc')],
+  [t('o_br'),fmt(m.br)+' kbps',why],
+  [t('o_key'),'2 s',t('x_key')]];
+ const g=GPU[S.gpu]||{};
+ if(r.enc==='nvenc'){
+  const p=S.prio==='s'||r.et<=1?'P4':(r.et>=3&&S.prio==='q'?'P6':'P5');
+  const mp=r.et>=2&&S.prio!=='s';
+  R.push([t('o_preset'),p,t('x_nv_p')],[t('o_tune'),t('v_hq'),t('x_nv_t')],[t('o_mp'),mp?t('v_mp2'):t('v_mp1'),mp?t('x_mp_on'):t('x_mp_off')],[t('o_prof'),'high',t('x_prof')],[t('o_la'),t('off'),t('x_la')],[t('o_pvt'),t('on'),t('x_pvt')],[t('o_bf'),'2',t('x_bf')]);
+ }else if(r.enc==='amf'){
+  const p=S.prio==='s'||r.et<=1?t('v_speed'):(r.et>=3&&S.prio!=='s'?t('v_quality'):t('v_bal'));
+  R.push([t('o_preset'),p,t('x_amd_p')],[t('o_prof'),'high',t('x_prof')],[t('o_bf'),g.b?'2':'0',g.b?t('x_bf'):t('x_bf_amd0')]);
+ }else if(r.enc==='qsv'){
+  const p=S.prio==='s'||r.et<=1?'TU6':(r.et>=3&&S.prio==='q'?'TU3':'TU4');
+  R.push([t('o_tu'),p,t('x_tu')],[t('o_prof'),'high',t('x_prof')]);
+ }else if(r.enc==='vt'||r.enc==='vaapi'){
+  R.push([t('o_prof'),'high',t('x_prof')]);
+ }else{
+  const cpuT=r.cpuT;
+  R.push([t('o_cpu'),cpuT===2&&S.prio==='q'?'faster':cpuT===0?'superfast':'veryfast',t('x_x264')],[t('o_prof'),'high',t('x_prof')]);
+ }
+ return R;
+}
+function rowsVid(r){
+ const vOnly=!r.horiz.length;
+ const can=vOnly?[r.vt.w,r.vt.h]:r.can;
+ const out=vOnly?[r.vt.w,r.vt.h]:[r.w,r.h];
+ const fps=vOnly?r.vt.fps:r.fps;
+ const same=can[1]===out[1];
+ return [[t('o_base'),can[0]+'×'+can[1],vOnly?t('x_basev'):t(r.canNote)],
+  [t('o_out'),out[0]+'×'+out[1],r.h===936&&r.horiz.includes('twitch')&&S.type==='fast'?t('x_out936'):t('x_out',{p:platsTxt(r)})],
+  [t('o_filter'),same?'—':(r.et>=2?'Lanczos':'Bicubic'),same?t('x_nofilter'):(r.et>=2?t('x_lanczos'):t('x_bicubic'))],
+  [t('o_fps'),String(fps),r.fpsDropped?t('x_fps30b'):fps===60?t('x_fps60'):t('x_fps30')]];
+}
+function rowsAud(r){return [[t('o_sr'),'48 kHz',t('x_sr')],[t('o_ch'),t('v_stereo'),t('x_ch')],[t('o_abr'),r.audio+' kbps',t('x_abr')],[t('o_micsr'),'48 kHz',t('x_micsr')]]}
+function rowsRec(r){
+ if(S.rec!=='yes')return null;
+ const g=GPU[S.gpu]||{};
+ const share=r.et<=1||r.enc==='x264'||r.enc==='vaapi';
+ const hevc=!share&&g.h&&r.et>=2;
+ const R=[[t('o_rtype'),t('v_std'),''],[t('o_rpath'),t('v_rpath'),t('x_rpath')],[t('o_rfmt'),t('v_hmp4'),t('x_hmp4')]];
+ if(share)R.push([t('o_renc'),t('v_usestream'),t('x_rshare')]);
+ else{
+  const names={nvenc:hevc?'NVIDIA NVENC HEVC':'NVIDIA NVENC H.264',amf:hevc?'AMD HW H.265 (HEVC)':'AMD HW H.264 (AVC)',qsv:hevc?'QuickSync HEVC':'QuickSync H.264',vt:hevc?'Apple VT HEVC Hardware Encoder':'Apple VT H.264 Hardware Encoder'};
+  R.push([t('o_renc'),names[r.enc],hevc?t('x_rhevc'):t('x_rh264')]);
+  if(r.enc==='vt')R.push([t('o_rc'),'CRF · 65',t('x_rqvt')]);
+  else R.push([t('o_rc'),r.enc==='qsv'?'ICQ · 20':'CQP · 20',t('x_rq')]);
+ }
+ R.push([t('o_tracks'),'1',t('x_tracks')]);
+ return R;
+}
+function rowsAdv(r){
+ const R=[];
+ if(S.os==='win')R.push([t('o_prio'),t('v_above'),t('x_prio')]);
+ R.push([t('o_cf'),'NV12',t('x_cf')],[t('o_cs'),'Rec. 709',t('x_cs')],[t('o_cr'),t('v_limited'),t('x_cr')],[t('o_dyn'),S.net==='wifi'?t('on'):t('off'),S.net==='wifi'?t('x_dyn_w'):t('x_dyn_c')]);
+ if(S.os==='win')R.push([t('o_netopt'),t('on'),t('x_netopt')]);
+ return R;
+}
+function rowsSrc(r){
+ const R=[];const gamey=S.type==='fast'||S.type==='game';
+ if(S.os==='win'){
+  if(gamey)R.push([t('src_game'),t('src_game_v'),t('src_game_x')]);
+  R.push([t('src_win'),t('src_win_v'),t('src_win_x')],[t('sys_gm'),t('on'),t('sys_gm_x')],[t('sys_xb'),t('off'),t('sys_xb_x')],[t('sys_pw'),t('sys_pw_v'),t('sys_pw_x')],[t('sys_lap'),t('sys_lap_v'),t('sys_lap_x')],[t('sys_drv'),t('sys_drv_v'),t('sys_drv_x')]);
+ }else if(S.os==='mac'){
+  R.push([t('mac_src'),t('mac_src_v'),t('mac_src_x')],[t('mac_perm'),t('on'),t('mac_perm_x')],[t('mac_aud'),t('mac_aud_v'),t('mac_aud_x')],[t('mac_low'),t('off'),t('mac_low_x')]);
+ }else{
+  R.push([t('lx_inst'),t('lx_inst_v'),t('lx_inst_x')],[t('lx_src'),t('lx_src_v'),t('lx_src_x')]);
+  if(gamey)R.push([t('lx_vk'),t('lx_vk_v'),t('lx_vk_x')]);
+  if((GPU[S.gpu]||{}).v==='nv')R.push([t('lx_nv'),t('lx_nv_v'),t('lx_nv_x')]);
+ }
+ if(gamey)R.push([t('game_fps'),t('game_fps_v'),t('game_fps_x')]);
+ return R;
+}
+function tipsFor(r){
+ const g=GPU[S.gpu]||{},T2=[];
+ if(S.gpu==='unk')T2.push(['tip_unk',1]);
+ if(g.f==='noenc')T2.push(['tip_noenc',1]);
+ if(g.f==='kepler')T2.push(['tip_kepler',1]);
+ if(g.f==='v1650')T2.push(['tip_1650',0]);
+ if(g.f==='eol'&&S.os!=='mac')T2.push(['tip_eol',0]);
+ if(g.l)T2.push(['tip_lap',0]);
+ if(g.i&&(S.type==='fast'||S.type==='game'))T2.push(['tip_igpu',0]);
+ if(S.up<6)T2.push(['tip_up',1]);
+ if(S.net==='wifi')T2.push(['tip_wifi',1]);
+ if(S.ram==='8')T2.push(['tip_ram',1]);
+ if(r.enc==='x264')T2.push(['tip_sw',1]);
+ if(r.streams>1)T2.push(['tip_multi',0]);
+ if(S.plat.includes('tiktok'))T2.push(['tip_tt',0]);
+ if(S.plat.includes('twitch')&&g.v==='nv'&&g.t>=2&&S.os!=='mac')T2.push(['tip_enh',0]);
+ if(S.plat.includes('youtube')&&g.a&&S.os!=='mac')T2.push(['tip_av1',0]);
+ if(S.type==='fast')T2.push(['tip_fast',0]);
+ if(S.rec==='yes')T2.push(['tip_rec',0]);
+ if(!T2.length)T2.push(['tip_ok',0]);
+ return T2;
+}
+function planB(r){
+ const out=r.horiz.length?r:{h:r.vt.h,w:r.vt.w};
+ const i=HSTEPS.indexOf(out.h);const hb=HSTEPS[Math.min(4,i+1)];
+ const L2=[];
+ if(r.horiz.length)L2.push(t('pb_res',{w:WOF[hb],h:hb}));
+ L2.push(t({nvenc:'pb_enc_nv',amf:'pb_enc_amd',qsv:'pb_enc_qsv',x264:'pb_enc_sw',vt:'pb_enc_vt',vaapi:'pb_enc_vt'}[r.enc]));
+ if(r.et>=2)L2.push(t('pb_filter'));
+ if(S.rec==='yes')L2.push(t('pb_rec'));
+ if(S.type==='fast'||S.type==='game')L2.push(t('pb_game'));
+ return L2;
+}
+
+/* ---------- Pintar ---------- */
+let R0=null,tab='out';
+const TABS=[['out','tab_out',rowsOut],['vid','tab_vid',rowsVid],['aud','tab_aud',rowsAud],['rec','tab_rec',rowsRec],['adv','tab_adv',rowsAdv],['src','tab_src',rowsSrc]];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function table(rows){return '<table class="set">'+rows.map(x=>`<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td><td>${esc(x[2])}</td></tr>`).join('')+'</table>'}
+function paintTabs(){
+ $('tabs').innerHTML=TABS.map(([k,l])=>`<button type="button" data-k="${k}" class="${k===tab?'on':''}">${t(l)}</button>`).join('');
+ const def=TABS.find(x=>x[0]===tab);const rows=def[2](R0);
+ const path={out:L==='es'?'Ajustes › Salida › Emisión':'Settings › Output › Streaming',vid:L==='es'?'Ajustes › Vídeo':'Settings › Video',aud:L==='es'?'Ajustes › Audio · Ajustes › Salida › Audio':'Settings › Audio · Settings › Output › Audio',rec:L==='es'?'Ajustes › Salida › Grabación':'Settings › Output › Recording',adv:L==='es'?'Ajustes › Avanzado':'Settings › Advanced',src:L==='es'?'Fuentes de OBS y ajustes del sistema':'OBS sources and system settings'}[tab];
+ $('panel').innerHTML=`<p class="path">${path}</p>`+(rows?table(rows):`<p class="small" style="font-size:.9rem">${t('norec')}</p>`);
+}
+function paint(){
+ readForm();infoLines();const r=R0=calc();
+ $('score').textContent=r.score;
+ $('arc').style.strokeDashoffset=(301.6*(1-r.score/100)).toFixed(1);
+ const v=r.score>=85?'v1':r.score>=65?'v2':r.score>=45?'v3':'v4';
+ $('verdict').textContent=t(v);$('vsub').textContent=t(v+'s');
+ const m=r.horiz.length?r:{w:r.vt.w,h:r.vt.h,fps:r.vt.fps,br:r.vt.br};
+ $('kres').innerHTML=r.horiz.length?`${m.h}p<small>${m.fps} fps</small>`:`${m.w}×${m.h}<small>${m.fps} fps</small>`;
+ $('kbr').innerHTML=`${fmt(m.br)}<small>kbps</small>`;
+ $('kenc').textContent=encLabel(r).replace(' Hardware Encoder','');
+ const can=r.horiz.length?r.can:[r.vt.w,r.vt.h];
+ $('kcan').innerHTML=`${can[0]}×${can[1]}`;
+ $('usetxt').textContent=t('use',{pct:Math.min(r.usePct,999),multi:r.streams>1?t('multi',{n:r.streams}):''});
+ $('usebar').style.width=Math.min(100,r.usePct)+'%';
+ $('limtxt').textContent=r.horiz.length?(r.limitedBy==='plat'?t('lim_plat',{p:PN[r.capPlat]}):t('lim_net')):t('lim_net');
+ const vt=$('vert');
+ if(r.vt&&r.horiz.length){vt.hidden=false;vt.innerHTML=t('vert',{w:r.vt.w,h:r.vt.h,fps:r.vt.fps,br:fmt(r.vt.br)})}else vt.hidden=true;
+ $('factors').innerHTML=r.fx.map(([k,p])=>`<li class="${p?'':'neg'}">${t(k)}</li>`).join('');
+ paintTabs();
+ $('tips').innerHTML=tipsFor(r).map(([k,w])=>`<div class="tip ${w?'warn':''}"><b>${t(k+'_t')}</b><p>${esc(t(k,{up:String(S.up).replace('.',L==='es'?',':'.'),gpu:nameOf('gpu',S.gpu)}))}</p></div>`).join('');
+ $('m2').innerHTML=planB(r).map(x=>`<li>${esc(x)}</li>`).join('');
+}
+/* SEO V1.1 (Ernesto): canonical, descripción y og según idioma */
+const SEO={d:['Calculadora gratis para configurar OBS Studio para streaming: dinos tu PC, tu internet y dónde emites y te damos la resolución, el bitrate, el codificador y el audio ideales para Twitch, YouTube, Kick y TikTok. By DarthPoti.','Free calculator to set up OBS Studio for streaming: tell us your PC, your internet and where you stream and get the ideal resolution, bitrate, encoder and audio for Twitch, YouTube, Kick and TikTok. By DarthPoti.'],u:['https://codepoti.com/optimiza-obs/','https://codepoti.com/optimiza-obs/?lang=en'],ot:['Optimiza tu OBS · Ajustes de OBS a tu medida, gratis','Optimize your OBS · Custom OBS settings, free'],l:['es_ES','en_US']};
+function seoLang(){const i=L==='en'?1:0,m=(k,v)=>{const e=document.querySelector(`meta[name="${k}"],meta[property="${k}"]`);if(e)e.content=v};
+ m('description',SEO.d[i]);m('og:url',SEO.u[i]);m('og:title',SEO.ot[i]);m('og:locale',SEO.l[i]);m('og:locale:alternate',SEO.l[1-i]);
+ let c=document.querySelector('link[rel=canonical]');if(!c){c=document.createElement('link');c.rel='canonical';document.head.appendChild(c)}c.href=SEO.u[i];
+ try{const u=new URL(location.href);if(u.searchParams.has('lang')){if(L==='es')u.searchParams.delete('lang');else u.searchParams.set('lang','en');history.replaceState(null,'',u)}}catch(e){}}
+function applyStatic(){
+ document.documentElement.lang=L;
+ document.querySelectorAll('[data-t]').forEach(el=>{const k=el.dataset.t;if(el.hasAttribute('data-html'))el.innerHTML=t(k);else el.textContent=t(k)});
+ $('m1').innerHTML=t('m1').map(x=>`<li>${x}</li>`).join('');
+ document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
+ document.title=L==='es'?'Mejores ajustes de OBS para Twitch, YouTube, Kick y TikTok · Calculadora gratis · CodePoti':'Best OBS settings for Twitch, YouTube, Kick and TikTok · Free calculator · CodePoti';
+ seoLang();
+}
+function setLang(l){L=l==='en'?'en':'es';try{localStorage.setItem('lang',L)}catch(e){}buildForm();applyStatic();paint()}
+
+/* ---------- Exportar ---------- */
+function asText(){
+ const r=R0;const lines=[t('txt_head'),'',t('txt_for')+': '+S.plat.map(p=>PN[p]).join(', '),t('l_gpu')+': '+nameOf('gpu',S.gpu),t('l_cpu')+': '+nameOf('cpu',S.cpu),''];
+ for(const [k,l,fn] of TABS){const rows=fn(r);lines.push('■ '+t(l));if(!rows){lines.push('  '+t('norec'),'');continue}rows.forEach(x=>lines.push('  '+x[0]+': '+x[1]));lines.push('')}
+ if(r.vt&&r.horiz.length)lines.push('■ '+t('txt_vert')+': '+r.vt.w+'×'+r.vt.h+' · '+r.vt.fps+' fps · '+r.vt.br+' kbps','');
+ lines.push('■ '+t('txt_tips'));tipsFor(r).forEach(([k])=>lines.push('  - '+t(k+'_t')+': '+t(k,{up:S.up,gpu:nameOf('gpu',S.gpu)})));
+ lines.push('','https://codepoti.com/');
+ return lines.join('\n');
+}
+function toast(m){const el=$('toast');el.textContent=m;el.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('on'),2200)}
+async function copy(txt,okMsg){try{await navigator.clipboard.writeText(txt);toast(okMsg)}catch(e){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}ta.remove();toast(ok?okMsg:t('to_fail'))}}
+function toHash(){const p=new URLSearchParams();for(const k in S)p.set(k,Array.isArray(S[k])?S[k].join('.'):S[k]);return p.toString()}
+function fromHash(){const h=location.hash.slice(1);if(!h||h.indexOf('=')<0)return;const p=new URLSearchParams(h);
+ const ok={os:['win','mac','linux'],ram:['8','16','32'],gpu:Object.keys(GPU),cpu:Object.keys(CPU),mon:['1080','1440','2160','uw','uw1080','1610'],net:['cable','wifi'],type:['fast','game','chat','art'],prio:['q','b','s'],rec:['no','yes']};
+ for(const k in ok){const v=p.get(k);if(v&&ok[k].includes(v))S[k]=v}
+ const up=parseFloat(p.get('up'));if(up>0&&up<=1000)S.up=up;
+ const pl=(p.get('plat')||'').split('.').filter(x=>PN[x]);if(pl.length)S.plat=pl;
+ const lg=p.get('lang');if(lg)L=lg==='en'?'en':'es';
+}
+
+/* ---------- Arranque ---------- */
+try{const q=new URLSearchParams(location.search).get('lang');const s=localStorage.getItem('lang');
+ if(q==='es'||q==='en')L=q;else if(/bot|crawl|spider|slurp|lighthouse/i.test(navigator.userAgent||''))L='es';else if(s==='es'||s==='en')L=s;else L=(navigator.language||'es').toLowerCase().startsWith('es')?'es':'en'}catch(e){}
+if(/Mac/i.test(navigator.platform||'')){S.os='mac';S.gpu='apple-m4'}else if(/Linux/i.test(navigator.platform||'')&&!/Android/i.test(navigator.userAgent))S.os='linux';
+fromHash();
+buildForm();applyStatic();paint();
+$('f').addEventListener('input',paint);$('f').addEventListener('change',paint);
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.k;paintTabs()});
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+$('bcopy').addEventListener('click',()=>copy(asText(),t('to_copy')));
+$('blink').addEventListener('click',()=>{const u=location.href.split('#')[0]+'#'+toHash()+'&lang='+L;history.replaceState(null,'',u);copy(u,t('to_link'))});
+$('bdl').addEventListener('click',()=>{const b=new Blob([asText()],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=L==='es'?'ajustes-obs-codepoti.txt':'obs-settings-codepoti.txt';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)});
+window.OptimizaOBS={calc:()=>calc(),S};
+})();
+</script>
+</body>
+</html>
