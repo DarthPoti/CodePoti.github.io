@@ -938,7 +938,7 @@ czStep();const czTimer=setInterval(czStep,420);
    Para añadir imágenes: añádelas a su galería en G. */
 const AI_GEN='Este proyecto se ha creado con ayuda de herramientas de inteligencia artificial, siempre bajo la dirección de DarthPoti, que lo define, lo prueba en sus directos y lo mantiene.';
 const PJ={
- 'censortron':{n:'Censortron',cat:'Plugin de OBS',tag:'Estable',ver:'v1.5.0',slogan:'Tu directo, tus reglas.',cover:'img/cens-portada.webp',
+ 'censortron':{n:'Censortron',cat:'Plugin de OBS',tag:'Estable',ver:'v1.5.0',slogan:'Tu directo, tus reglas.',cover:'img/cens-portada.webp',video:'img/censortron-explicativo-es.mp4',poster:'img/censortron-explicativo-es.webp',videoEn:'img/censortron-explicativo-en.mp4',posterEn:'img/censortron-explicativo-en.webp',
   short:'Censura en directo las palabras que tú elijas, antes de que salgan al aire. 100 % local, gratis y en español.',
   long:['Censortron escucha tu micrófono, Discord, el juego o cualquier fuente de audio de OBS, reconoce lo que se dice sin conexión a internet y tapa las palabras de tu lista con un pitido, un cuac de pato, un pedo, un sonido de tu PC o silencio, antes de que lleguen al directo o a la grabación.','Retrasa el audio un instante (1,5 segundos por defecto) y en ese margen detecta las palabras prohibidas. Las compara por cómo suenan en español (b/v, y/ll, c/k/q, h muda, s/z/c), así que también pilla las variantes. Y para que la imagen no se desincronice, incluye un filtro que retrasa la cámara y el juego lo mismo.','Viene con una lista de 808 palabras y frases de España y Latinoamérica, que puedes editar mientras estás en directo.'],
   feat:fcz,gal:'cz',
@@ -946,7 +946,7 @@ const PJ={
   specs:[['Versión','v1.5.0 (estable)'],['Sistemas','Windows 10/11, macOS 11+ (Apple Silicon e Intel), Linux x86_64'],['Requisitos','OBS Studio 30 o superior'],['Licencia','GPL-3.0-or-later'],['Idiomas','Español e inglés (detecta palabras en español)']],
   links:[['Descargar v1.5.0','https://github.com/DarthPoti/Obs-Censortron-DarthPoti/releases/tag/v1.5.0',1],['Guía de instalación','https://github.com/DarthPoti/Obs-Censortron-DarthPoti/blob/main/GUIA-INSTALACION.md'],['Todas las versiones','https://github.com/DarthPoti/Obs-Censortron-DarthPoti/releases'],['Código','https://github.com/DarthPoti/Obs-Censortron-DarthPoti']],
   ai:'Censortron se ha desarrollado con ayuda sustancial de un asistente de programación con IA (Claude, de Anthropic). La IA generó, siguiendo las indicaciones de DarthPoti, gran parte del código, los scripts de compilación, el instalador y las pruebas automáticas. DarthPoti ha definido las funciones y el diseño, lo prueba en sus directos y lo mantiene.'},
- 'movetron':{n:'Movetron',cat:'Plugin de OBS',tag:'Estable',ver:'v1.2.0',slogan:'De A a B, con estilo.',cover:'img/move-portada.webp',
+ 'movetron':{n:'Movetron',cat:'Plugin de OBS',tag:'Estable',ver:'v1.2.0',slogan:'De A a B, con estilo.',cover:'img/move-portada.webp',video:'img/movetron-explicativo-es.mp4',poster:'img/movetron-explicativo-es.webp',videoEn:'img/movetron-explicativo-en.mp4',posterEn:'img/movetron-explicativo-en.webp',
   short:'Mueve y escala cualquier fuente o grupo de OBS con una animación suave, sin cambiar de escena. Un botón y tu cámara viaja al centro.',
   long:['Movetron lleva cualquier fuente o grupo de OBS de una posición A a una posición B con una animación suave, cambiando su tamaño si quieres, sin cambiar de escena.','Lo pones como filtro en lo que quieres mover (tu cámara, una imagen, un texto o un grupo entero), colocas la fuente donde empieza, pulsas "Capturar posición A", la llevas a donde debe ir y pulsas "Capturar posición B". Listo: cada vez que lo actives, viajará de una a otra.','Ejemplo (incluido como preset): pulsas un botón del Stream Deck y tu grupo "cámara + overlay" viaja desde la esquina hasta el centro, se hace grande y el juego de detrás se desenfoca. Pulsas otra vez y todo vuelve a su sitio.'],
   feat:fmv,gal:'mv',
@@ -971,7 +971,7 @@ const renderProj=id=>{const p=PJ[id];if(!p)return false;
  const tag=p.tag?`<span class="chip beta">${esc(p.tag)}</span>`:'';
  const cover=p.cover?`<div class="cover"><img src="${p.cover}" alt="${esc(p.n)}"></div>`:`<div class="cover"><div class="thumb phx"><span class="grad">${esc(p.n)}</span></div></div>`;
  const links=(p.links||[]).map(([l,u,pri])=>`<a href="${u}" class="btn ${pri?'pri':'ghost'}">${esc(l)}</a>`).join('');
- const video=p.video?`<div class="vbox"><video src="${p.video}" poster="${p.poster||''}" controls muted loop playsinline preload="metadata"></video></div>`:`<div class="vbox phx"><div><div class="play"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15l12-7.5z"/></svg></div><p>Vídeo del proyecto: próximamente</p></div></div>`;
+ const vEn=LANG==='en'&&p.videoEn;const video=p.video?`<div class="vbox"><video src="${vEn?p.videoEn:p.video}" poster="${(vEn?p.posterEn:p.poster)||''}" data-es="${p.video}" data-en="${p.videoEn||p.video}" data-pes="${p.poster||''}" data-pen="${p.posterEn||p.poster||''}" controls muted loop playsinline preload="metadata"></video></div>`:`<div class="vbox phx"><div><div class="play"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15l12-7.5z"/></svg></div><p>Vídeo del proyecto: próximamente</p></div></div>`;
  const gal=p.gal?G[p.gal].map(([src,cap],k)=>`<button data-g="${p.gal}" data-i="${k}" aria-label="Ampliar: ${esc(cap)}"><img src="${src}" alt="" loading="lazy"><span>${esc(cap)}</span></button>`).join(''):'';
  const galPh=p.galNote||!p.gal?`<div class="ph2">${esc(p.galNote||'Imágenes: próximamente')}</div>`:'';
  $('v-proj').innerHTML=`
@@ -1055,6 +1055,7 @@ const setLang=l=>{LANG=l;try{localStorage.setItem('lang',l);}catch(e){}
  Object.entries(META).forEach(([k,v])=>{const m=document.querySelector(`meta[name="${k}"],meta[property="${k}"]`);if(m)m.content=v[l==='en'?1:0];});
  document.querySelectorAll('#lang [data-l]').forEach(s=>s.classList.toggle('on',s.dataset.l===l));
  document.querySelectorAll('img[data-en]').forEach(i=>{if(!i.dataset.es)i.dataset.es=i.getAttribute('src');i.src=l==='en'?i.dataset.en:i.dataset.es;});
+ document.querySelectorAll('video[data-en]').forEach(v=>{const s=l==='en'?v.dataset.en:v.dataset.es;if(v.getAttribute('src')!==s){v.poster=l==='en'?v.dataset.pen:v.dataset.pes;v.src=s;}});
  osText();trTree(document.body);};
 new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(trTree))).observe(document.body,{childList:true,subtree:true});
 $('lang').addEventListener('click',()=>setLang(LANG==='es'?'en':'es'));
