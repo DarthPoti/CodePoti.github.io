@@ -88,6 +88,7 @@ ul{margin:0;padding:0;list-style:none}
 .grid-bg{position:absolute;inset:0;z-index:-1;background-image:linear-gradient(to right,rgb(247 220 160 / .055) 1px,transparent 1px),linear-gradient(to bottom,rgb(247 220 160 / .055) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse at 50% 0%,#000 25%,transparent 72%)}
 .foco{position:relative;isolation:isolate;overflow:hidden}
 .foco::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:conic-gradient(at 50% -5%,transparent 45%,rgb(212 169 55 / .22) 49%,rgb(241 210 122 / .42) 50%,rgb(212 169 55 / .22) 51%,transparent 55%),radial-gradient(ellipse 60% 40% at 50% 0%,rgb(212 169 55 / .16),transparent 70%);mask-image:linear-gradient(to bottom,#000 30%,transparent 85%)}
+.tn{color:#e6ebf0;-webkit-text-fill-color:#e6ebf0}.tr{color:#3e8fd6;-webkit-text-fill-color:#3e8fd6}.fx{color:#cf4655;-webkit-text-fill-color:#cf4655}
 .grad{background:linear-gradient(180deg,#fff6df 0%,var(--oro) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .glow{filter:drop-shadow(0 0 6px rgb(241 210 122 / .35)) drop-shadow(0 0 14px rgb(212 169 55 / .2))}
 .glass{background:var(--vidrio);border-radius:16px;box-shadow:inset 0 0 0 1px rgb(247 220 160 / .1),inset 0 1px 1px rgb(250 235 200 / .12),inset 0 24px 48px rgb(250 235 200 / .04),0 24px 32px rgb(0 0 0 / .7);backdrop-filter:blur(12px)}
@@ -946,6 +947,9 @@ summary{font-weight:500}
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* norma gama Tron: primera parte en claro, «tron» en azul, «FX» en rojo */
+const tron=n=>{const m=/^(.+?)tron(FX)?$/.exec(n);return m?`<span class="tn">${esc(m[1])}</span><span class="tr">tron</span>${m[2]?'<span class="fx">FX</span>':''}`:esc(n);};
+document.querySelectorAll('h3').forEach(h=>{const m=/^(\S+tron(?:FX)?)( by DarthPoti)$/.exec(h.textContent);if(m)h.innerHTML=tron(m[1])+m[2];});
 
 $('menu').innerHTML='<div>'+$('links').innerHTML+'</div>';
 $('burger').addEventListener('click',()=>{const o=$('menu').classList.toggle('open');$('burger').setAttribute('aria-expanded',o);});
@@ -983,7 +987,7 @@ const proj=[
 $('proj').innerHTML=proj.map((p,i)=>{
  const tag=p.soon?`<span class="chip beta" style="display:inline-flex;gap:8px;align-items:center"><span class="dot" style="background:var(--sobre-oro)"></span>Próximamente</span>`:p.st?`<span class="chip beta">${esc(p.st)}</span>`:`<span class="chip m">${esc(p.v)}</span>`;
  const media=p.img?`<div class="thumb"><img src="${p.img}" alt="${esc(p.n)}" loading="lazy"></div>`:`<div class="thumb phx"><span class="grad">${esc(p.n)}</span></div>`;
- return `<a href="#proyecto-${p.id}" class="glass pj${i===proj.length-1?' wide':''}">${media}<div class="top"><span>${esc(p.k)}</span><span style="opacity:.6">${String(i+1).padStart(2,'0')}</span></div><h3>${esc(p.n)}</h3><div class="meta">${tag}<span class="chip out">by DarthPoti</span></div><p>${esc(p.s)}</p><ul>${p.h.map(h=>`<li>${esc(h)}</li>`).join('')}</ul><div class="foot"><div class="chips" style="gap:6px">${p.t.map(t=>`<span class="chip" style="font-size:11px">${esc(t)}</span>`).join('')}</div><span class="go">Ver proyecto <svg><use href="#i-arrow"/></svg></span></div></a>`;}).join('');
+ return `<a href="#proyecto-${p.id}" class="glass pj${i===proj.length-1?' wide':''}">${media}<div class="top"><span>${esc(p.k)}</span><span style="opacity:.6">${String(i+1).padStart(2,'0')}</span></div><h3>${tron(p.n)}</h3><div class="meta">${tag}<span class="chip out">by DarthPoti</span></div><p>${esc(p.s)}</p><ul>${p.h.map(h=>`<li>${esc(h)}</li>`).join('')}</ul><div class="foot"><div class="chips" style="gap:6px">${p.t.map(t=>`<span class="chip" style="font-size:11px">${esc(t)}</span>`).join('')}</div><span class="go">Ver proyecto <svg><use href="#i-arrow"/></svg></span></div></a>`;}).join('');
 
 const can=[
  {m:'i-tw',p:'Directos',c:'Twitch',r:'Directos de juegos',d:'Partidas en directo, y ahí es donde se prueban los plugins antes de publicarlos.',u:'https://www.twitch.tv/darthpoti',now:1},
@@ -1108,7 +1112,7 @@ const renderProj=id=>{const p=PJ[id];if(!p)return false;
   <div class="crumb" style="padding-top:28px"><a href="#inicio">Inicio</a><span>/</span><a href="#proyectos">Proyectos</a><span>/</span><span style="color:var(--frost)">${esc(p.n)}</span></div>
   <div class="dhero">
    <div><div class="chips">${tag}<span class="chip m">${esc(p.cat)}</span><span class="chip m">${esc(p.ver)}</span><span class="chip out">by DarthPoti</span></div>
-    <h1 class="grad glow">${esc(p.n)}</h1>${p.slogan?`<p class="slogan">${esc(p.slogan)}</p>`:''}<p class="lead2">${esc(p.short)}</p>
+    <h1 class="${/tron(FX)?$/.test(p.n)?'':'grad '}glow">${tron(p.n)}</h1>${p.slogan?`<p class="slogan">${esc(p.slogan)}</p>`:''}<p class="lead2">${esc(p.short)}</p>
     <div class="dls">${links}<a href="#proyectos" class="btn ghost">Volver a proyectos</a></div></div>
    ${cover}
   </div></div></section>
