@@ -228,7 +228,20 @@ footer{border-top:1px solid var(--borde);padding-block:28px;color:var(--muted);f
 
 <script>
 {
-const API = 'https://api.codepoti.com';
+// API principal en Cloudflare y puente de respaldo fuera de Cloudflare (bloqueos de LaLiga en días de fútbol).
+const APIS = ['https://api.codepoti.com', 'https://api2.codepoti.com'];
+let API = APIS[0];
+async function elegirApi() {
+  const guardada = sessionStorage.getItem('zona-api');
+  const orden = guardada && APIS.includes(guardada) ? [guardada, ...APIS.filter(a => a !== guardada)] : APIS;
+  for (const a of orden) {
+    try {
+      const r = await fetch(a + '/health', { signal: AbortSignal.timeout(3500), cache: 'no-store' });
+      if (r.ok) { sessionStorage.setItem('zona-api', a); return a; }
+    } catch (e) { /* probamos la siguiente */ }
+  }
+  return APIS[0];
+}
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const ERR = {
@@ -244,8 +257,6 @@ const fecha = t => t ? new Date(t * 1000).toLocaleString('es-ES', { day: 'numeri
 const api = (ruta, op = {}) => fetch(API + ruta, { credentials: 'include', ...op, headers: { 'Content-Type': 'application/json', ...(op.headers || {}) } }).then(r => r.json());
 
 let yo = { conectado: false };
-$('#btn-twitch').href = API + '/auth/twitch/login';
-$('#btn-canal').href = API + '/auth/twitch/login?admin=1';
 
 const q = new URLSearchParams(location.search).get('error');
 if (q && ERR[q]) { $('#error').textContent = ERR[q]; $('#error').hidden = false; history.replaceState(null, '', location.pathname + location.hash); }
@@ -313,7 +324,14 @@ function ir() {
   if (v === 'admin') { cargarAdmin(); cargarVip(); }
 }
 addEventListener('hashchange', ir);
-api('/me').then(d => { yo = d; if (d.conectado) pintarYo(); if (d.conectado && !d.acceso && !q) { $('#error').textContent = ERR.nosub; $('#error').hidden = false; } ir(); })
+$('#btn-twitch').href = API + '/auth/twitch/login';
+$('#btn-canal').href = API + '/auth/twitch/login?admin=1';
+elegirApi().then(a => {
+  API = a;
+  $('#btn-twitch').href = API + '/auth/twitch/login';
+  $('#btn-canal').href = API + '/auth/twitch/login?admin=1';
+  return api('/me');
+}).then(d => { yo = d; if (d.conectado) pintarYo(); if (d.conectado && !d.acceso && !q) { $('#error').textContent = ERR.nosub; $('#error').hidden = false; } ir(); })
   .catch(() => { $('#error').textContent = 'No se puede conectar con la zona ahora mismo. Prueba en un rato.'; $('#error').hidden = false; ir(); });
 }
 </script>
