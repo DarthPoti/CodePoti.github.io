@@ -198,7 +198,7 @@ footer{border-top:1px solid var(--borde);padding-block:28px;color:var(--muted);f
   <span class="chip oro">Solo Poti</span>
   <h1 style="margin-top:12px">Panel de Poti</h1>
   <div class="grid g4" style="margin-top:24px">
-    <div class="glass pad"><p class="big" id="a-activas">–</p><p class="mute" style="margin-top:8px">subs con acceso</p></div>
+    <div class="glass pad"><p class="big" id="a-activas">–</p><p class="mute" style="margin-top:8px">con acceso</p></div>
     <div class="glass pad"><p class="big" id="a-total">–</p><p class="mute" style="margin-top:8px">cuentas en la zona</p></div>
     <div class="glass pad" style="grid-column:span 2"><p class="mute">Revisión diaria con Twitch</p><p id="a-estado" style="margin-top:6px">–</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn oro" type="button" id="btn-revisar">Revisar ahora</button><a class="btn" id="btn-canal" href="#">Reconectar mi canal</a></div></div>
@@ -207,6 +207,19 @@ footer{border-top:1px solid var(--borde);padding-block:28px;color:var(--muted);f
     <h2>Subs</h2>
     <div class="tabla" style="margin-top:12px">
       <table class="stack"><thead><tr><th>Nombre</th><th>Sub</th><th>Revisada</th><th>Estado</th><th></th></tr></thead><tbody id="t-subs"><tr><td colspan="5" class="cargando">Cargando…</td></tr></tbody></table>
+    </div>
+  </div>
+  <div class="glass pad" style="margin-top:16px">
+    <h2>Lista VIP</h2>
+    <p class="mute" style="margin-top:6px">Entran sin sub. Tus moderadores de Twitch entran solos y no hace falta ponerlos aquí.</p>
+    <form id="f-vip" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+      <input id="vip-login" required maxlength="26" placeholder="usuario de Twitch" autocomplete="off" style="flex:1 1 180px">
+      <input id="vip-nota" maxlength="80" placeholder="nota (opcional)" autocomplete="off" style="flex:2 1 220px">
+      <button class="btn oro" type="submit">Añadir</button>
+    </form>
+    <p class="nota" id="vip-error" hidden></p>
+    <div class="tabla" style="margin-top:12px">
+      <table class="stack"><thead><tr><th>Usuario</th><th>Nota</th><th>Añadido</th><th></th></tr></thead><tbody id="t-vip"><tr><td colspan="4" class="cargando">Cargando…</td></tr></tbody></table>
     </div>
   </div>
 </section>
@@ -224,7 +237,7 @@ const ERR = {
   cancelado: 'Has cancelado la entrada con Twitch.',
   caducado: 'La entrada ha tardado demasiado. Vuelve a intentarlo.',
   login: 'No se pudo entrar con Twitch. Vuelve a intentarlo.',
-  permiso: 'Para el panel hace falta aceptar el permiso de ver tus subs en Twitch.'
+  permiso: 'Para el panel hace falta aceptar los permisos de ver tus subs y tus mods en Twitch.'
 };
 const NIVEL = { '1000': 'nivel 1', '2000': 'nivel 2', '3000': 'nivel 3' };
 const fecha = t => t ? new Date(t * 1000).toLocaleString('es-ES', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '–';
@@ -240,19 +253,37 @@ if (q && ERR[q]) { $('#error').textContent = ERR[q]; $('#error').hidden = false;
 function pintarYo() {
   $('#yo-nombre').textContent = yo.usuario?.nombre || '';
   if (yo.usuario?.avatar) { $('#yo-avatar').src = yo.usuario.avatar; $('#yo-avatar').hidden = false; }
-  $('#yo-subs').innerHTML = yo.admin ? '<span class="chip oro">Dueño del canal</span>' :
+  const PASE = { mod: 'Moderador del canal', vip: 'Invitado VIP' };
+  $('#yo-subs').innerHTML = yo.admin ? '<span class="chip oro">Dueño del canal</span>' : PASE[yo.pase] ? `<span class="chip oro">${PASE[yo.pase]}</span>` :
     (yo.subs || []).map(s => `<span class="chip ${s.activa ? 'ok' : 'no'}">Twitch · ${s.activa ? 'sub ' + esc(NIVEL[s.nivel] || '') + (s.regalo ? ' regalada' : '') + ' activa' : 'sin sub activa'}</span>`).join('');
 }
 
 async function cargarAdmin() {
   const [l, e] = await Promise.all([api('/admin/subs'), api('/admin/estado')]);
   const subs = l.subs || [];
-  $('#a-activas').textContent = subs.filter(s => s.active && !s.blocked).length;
+  $('#a-activas').textContent = subs.filter(s => (s.active || s.is_mod || s.vip) && !s.blocked).length;
   $('#a-total').textContent = subs.length;
   $('#a-estado').textContent = e.token_canal ? `${fecha(e.ultima_revision)} · ${e.resultado || 'sin revisar aún'}` : 'Falta conectar tu canal: pulsa «Reconectar mi canal».';
-  $('#t-subs').innerHTML = subs.length ? subs.map(s => `<tr><td>${esc(s.display_name)}</td><td>${s.platform ? 'Twitch ' + esc(NIVEL[s.tier] || '') : '–'}</td><td>${fecha(s.checked_at)}</td><td><span class="chip ${s.blocked ? 'no' : s.active ? 'ok' : 'no'}">${s.blocked ? 'Bloqueado' : s.active ? 'Activa' : 'Sin sub'}</span></td><td><button class="btn" type="button" data-id="${Number(s.id)}" data-b="${s.blocked ? 0 : 1}" style="padding:6px 14px;min-height:36px;font-size:13px">${s.blocked ? 'Desbloquear' : 'Bloquear'}</button></td></tr>`).join('')
+  $('#t-subs').innerHTML = subs.length ? subs.map(s => `<tr><td>${esc(s.display_name)}</td><td>${s.platform ? 'Twitch ' + esc(NIVEL[s.tier] || '') : '–'}</td><td>${fecha(s.checked_at)}</td><td><span class="chip ${s.blocked ? 'no' : (s.active || s.is_mod || s.vip) ? 'ok' : 'no'}">${s.blocked ? 'Bloqueado' : s.active ? 'Sub activa' : s.is_mod ? 'Mod' : s.vip ? 'VIP' : 'Sin sub'}</span></td><td><button class="btn" type="button" data-id="${Number(s.id)}" data-b="${s.blocked ? 0 : 1}" style="padding:6px 14px;min-height:36px;font-size:13px">${s.blocked ? 'Desbloquear' : 'Bloquear'}</button></td></tr>`).join('')
     : '<tr><td colspan="5" class="cargando">Aún no ha entrado nadie.</td></tr>';
 }
+async function cargarVip() {
+  const v = (await api('/admin/vip')).vip || [];
+  $('#t-vip').innerHTML = v.length ? v.map(x => `<tr><td>${esc(x.login)}</td><td>${esc(x.nota || '')}</td><td>${fecha(x.added_at)}</td><td><button class="btn" type="button" data-login="${esc(x.login)}" style="padding:6px 14px;min-height:36px;font-size:13px">Quitar</button></td></tr>`).join('')
+    : '<tr><td colspan="4" class="cargando">Nadie en la lista todavía.</td></tr>';
+}
+$('#f-vip').addEventListener('submit', async e => {
+  e.preventDefault();
+  const r = await api('/admin/vip', { method: 'POST', body: JSON.stringify({ login: $('#vip-login').value, nota: $('#vip-nota').value }) });
+  $('#vip-error').hidden = !r.error; $('#vip-error').textContent = r.error || '';
+  if (!r.error) { e.target.reset(); cargarVip(); cargarAdmin(); }
+});
+$('#t-vip').addEventListener('click', async e => {
+  const b = e.target.closest('button[data-login]'); if (!b) return;
+  b.disabled = true;
+  await api('/admin/vip', { method: 'POST', body: JSON.stringify({ login: b.dataset.login, quitar: true }) });
+  cargarVip(); cargarAdmin();
+});
 $('#t-subs').addEventListener('click', async e => {
   const b = e.target.closest('button[data-id]'); if (!b) return;
   b.disabled = true;
@@ -279,7 +310,7 @@ function ir() {
     a.hidden = solo === 'admin' ? !yo.admin : solo === 'acceso' ? !yo.acceso : yo.acceso;
     a.getAttribute('href') === '#' + v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
   });
-  if (v === 'admin') cargarAdmin();
+  if (v === 'admin') { cargarAdmin(); cargarVip(); }
 }
 addEventListener('hashchange', ir);
 api('/me').then(d => { yo = d; if (d.conectado) pintarYo(); if (d.conectado && !d.acceso && !q) { $('#error').textContent = ERR.nosub; $('#error').hidden = false; } ir(); })
