@@ -485,6 +485,7 @@ summary{font-weight:500}
 .dtext p+p{margin-top:14px}
 .vbox{position:relative;margin-top:24px;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#0d0b08;box-shadow:inset 0 0 0 1px var(--borde),0 40px 80px -30px #000}
 .vbox video{display:block;width:100%;height:100%;object-fit:cover}
+.vbox.vert{aspect-ratio:9/16;max-width:380px;margin-left:auto;margin-right:auto}
 .vbox.phx{display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at 50% 120%,rgb(212 169 55 / .28),transparent 60%),repeating-linear-gradient(135deg,rgb(247 220 160 / .035) 0 2px,transparent 2px 16px),#0d0b08}
 .vbox .play{width:76px;height:76px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:rgb(212 169 55 / .14);box-shadow:inset 0 0 0 1px rgb(241 210 122 / .4),0 0 40px rgb(212 169 55 / .25);animation:latido 3s ease-in-out infinite}
 .vbox .play svg{width:28px;height:28px;margin-left:4px;color:var(--oro-claro)}
@@ -660,7 +661,7 @@ h3.golink:hover{opacity:.85}
           <div class="end cols2" style="gap:8px"><a href="#proyecto-censortron" class="btn pri">Ver proyecto <svg><use href="#i-arrow"/></svg></a><a href="https://github.com/DarthPoti/Obs-Censortron-DarthPoti/releases" class="btn ghost">Descargas</a></div>
         </div><!--endhome:censortron--><!--genhome:totalchatron-->
         <div class="glass card">
-          <div class="row1"><img class="ico" src="img/tchat-icono.webp" alt="Icono de TotalChatron"><div><div class="chips"><span class="chip beta">Beta</span><span class="chip m">v1.0.0-beta.1</span></div></div></div>
+          <div class="row1"><img class="ico" src="img/tchat-icono.webp" alt="Icono de TotalChatron"><div><div class="chips"><span class="chip beta">Beta</span><span class="chip m">v1.0.0-beta.2</span></div></div></div>
           <h3>TotalChatron by DarthPoti</h3>
           <p class="slogan">Multichat nativo para OBS</p>
           <p class="txt">El chat de Twitch, Kick, YouTube, TikTok y Starvios juntos en un panel de OBS y en tu escena, sin iniciar sesión.</p>
@@ -1029,7 +1030,7 @@ h3.golink:hover{opacity:.85}
           <p class="gal-lab">Imágenes de la guía de TotalChatron</p>
           <div class="gal" id="gal-tc"></div></div>
         <div>
-          <div class="chips" style="align-items:center"><span class="chip beta">Beta</span><span class="chip" style="font-family:var(--mono)">v1.0.0-beta.1</span><span class="chip">Gratis · GPL-3.0</span><span class="chip">Multichat</span></div>
+          <div class="chips" style="align-items:center"><span class="chip beta">Beta</span><span class="chip" style="font-family:var(--mono)">v1.0.0-beta.2</span><span class="chip">Gratis · GPL-3.0</span><span class="chip">Multichat</span></div>
           <h3>TotalChatron by DarthPoti</h3>
           <p class="slogan">Todos tus chats, en una sola ventana.</p>
           <p class="txt">TotalChatron junta el chat de Twitch, Kick, YouTube, TikTok y Starvios en un panel dentro de OBS y en tu escena, con 11 estilos, voz y filtros. Sin fuentes de navegador y sin iniciar sesión: solo pones el nombre de cada canal.</p>
@@ -1041,7 +1042,7 @@ h3.golink:hover{opacity:.85}
             <li>Lee el chat en voz alta con las voces de tu ordenador</li>
           </ul>
           <dl class="specs"><div><dt>Sistemas</dt><dd>Windows 10/11 (64 bits), macOS 11+ (Apple Silicon e Intel), Linux x86_64</dd></div><div><dt>Requisitos</dt><dd>OBS Studio 30 o superior</dd></div><div><dt>Licencia</dt><dd>GPL-3.0-or-later</dd></div></dl>
-          <div class="dls"><a href="https://github.com/DarthPoti/Obs-TotalChatron-DarthPoti/releases/tag/v1.0.0-beta.1" class="btn pri">Descargar v1.0.0-beta.1</a><a href="https://github.com/DarthPoti/Obs-TotalChatron-DarthPoti#readme" class="btn ghost">Guía de instalación</a><a class="sm" href="https://github.com/DarthPoti/Obs-TotalChatron-DarthPoti/releases">Todas las versiones</a><a class="sm" href="https://github.com/DarthPoti/Obs-TotalChatron-DarthPoti">Código</a></div>
+          <div class="dls"><a href="https://github.com/DarthPoti/Obs-TotalChatron-DarthPoti/releases/tag/v1.0.0-beta.2" class="btn pri">Descargar v1.0.0-beta.2</a><a href="https://github.com/DarthPoti/Obs-TotalChatron-DarthPoti#readme" class="btn ghost">Guía de instalación</a><a class="sm" href="https://github.com/DarthPoti/Obs-TotalChatron-DarthPoti/releases">Todas las versiones</a><a class="sm" href="https://github.com/DarthPoti/Obs-TotalChatron-DarthPoti">Código</a></div>
           <p class="osr" data-os></p>
           <a class="tolink" href="#proyecto-totalchatron">Ver la página del proyecto <svg width="14" height="14"><use href="#i-arrow"/></svg></a>
           <div class="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg><div><b>Nota sobre IA</b>El código de TotalChatron lo escribió Claude, una IA de Anthropic, siguiendo el diseño y las pruebas de DarthPoti, que lo revisa y lo prueba en sus directos.</div></div>
@@ -1368,12 +1369,12 @@ const PJ={
   specs:[['Versión','v1.0.0-beta.3 (beta)'],['Sistemas','Windows 10/11 (64 bits), macOS 11+ (Apple Silicon e Intel), Linux x86_64'],['Requisitos','OBS Studio 30 o superior'],['Licencia','GPL-3.0-or-later'],['Idiomas','Español e inglés']],
   links:[['Descargar v1.0.0-beta.3','https://github.com/DarthPoti/Obs-Ritmotron-DarthPoti/releases/tag/v1.0.0-beta.3',1],['Guía de instalación','https://github.com/DarthPoti/Obs-Ritmotron-DarthPoti#readme'],['Todas las versiones','https://github.com/DarthPoti/Obs-Ritmotron-DarthPoti/releases'],['Código','https://github.com/DarthPoti/Obs-Ritmotron-DarthPoti']],
   ai:'El código de Ritmotron lo escribió Claude, una IA de Anthropic, siguiendo el diseño y las pruebas de DarthPoti, que lo revisa y lo prueba en sus directos.'},
- /*endpj:ritmotron*//*genpj:totalchatron*/'totalchatron':{n:'TotalChatron',cat:'Plugin de OBS',tag:'Beta',ver:'v1.0.0-beta.1',slogan:'Todos tus chats, en una sola ventana.',cover:'img/tchat-portada.webp',
+ /*endpj:ritmotron*//*genpj:totalchatron*/'totalchatron':{n:'TotalChatron',video:'img/totalchatron-promo.mp4',poster:'img/totalchatron-promo.webp',vert:1,cat:'Plugin de OBS',tag:'Beta',ver:'v1.0.0-beta.2',slogan:'Todos tus chats, en una sola ventana.',cover:'img/tchat-portada.webp',
   short:'El chat de Twitch, Kick, YouTube, TikTok y Starvios juntos en un panel de OBS y en tu escena, con estilos, voz y filtros. Gratis, para Windows, Mac y Linux.',
   long:['¿Haces directo en varias plataformas a la vez? TotalChatron junta todos los chats en un solo panel dentro de OBS, cada mensaje con el color de su red, y también en tu escena como fuente nativa, sin fuentes de navegador. No pide contraseñas: solo pones el nombre del canal de cada red.','El panel se abre en una ventana aparte que puedes maximizar o acoplado dentro de OBS. Con un clic en un mensaje lo destacas en la escena, lo lees en voz alta, lo ocultas o silencias a esa persona. Tiene modo pantalla completa para un segundo monitor o un prompter, con letra ajustable.','En la escena eliges entre 11 estilos y 18 fondos, en columna o en cinta horizontal, con emotes y animaciones. La voz lee el chat con las voces que ya trae tu ordenador, y los filtros quitan comandos, bots, enlaces o palabras. Twitch se lee por su vía oficial; Kick, YouTube, TikTok y Starvios, como lo hacen sus webs. Si una red cambia, solo esa deja de funcionar y el plugin te avisa.'],
   feat:['Chat de Twitch, Kick, YouTube, TikTok y Starvios juntos, sin iniciar sesión','Panel en ventana aparte o acoplado, con pantalla completa para prompter','Chat en la escena con 11 estilos y 18 fondos, en columna o en cinta','Destaca un mensaje en pantalla con un clic','Lee el chat en voz alta con las voces de tu ordenador','Filtros de comandos, bots, enlaces, palabras y usuarios','Subs, raids, regalos y espectadores de cada red'],gal:'tc',
-  specs:[['Versión','v1.0.0-beta.1 (beta)'],['Sistemas','Windows 10/11 (64 bits), macOS 11+ (Apple Silicon e Intel), Linux x86_64'],['Requisitos','OBS Studio 30 o superior'],['Licencia','GPL-3.0-or-later'],['Idiomas','Español e inglés']],
-  links:[['Descargar v1.0.0-beta.1','https://github.com/DarthPoti/Obs-TotalChatron-DarthPoti/releases/tag/v1.0.0-beta.1',1],['Guía de instalación','https://github.com/DarthPoti/Obs-TotalChatron-DarthPoti#readme'],['Todas las versiones','https://github.com/DarthPoti/Obs-TotalChatron-DarthPoti/releases'],['Código','https://github.com/DarthPoti/Obs-TotalChatron-DarthPoti']],
+  specs:[['Versión','v1.0.0-beta.2 (beta)'],['Sistemas','Windows 10/11 (64 bits), macOS 11+ (Apple Silicon e Intel), Linux x86_64'],['Requisitos','OBS Studio 30 o superior'],['Licencia','GPL-3.0-or-later'],['Idiomas','Español e inglés']],
+  links:[['Descargar v1.0.0-beta.2','https://github.com/DarthPoti/Obs-TotalChatron-DarthPoti/releases/tag/v1.0.0-beta.2',1],['Guía de instalación','https://github.com/DarthPoti/Obs-TotalChatron-DarthPoti#readme'],['Todas las versiones','https://github.com/DarthPoti/Obs-TotalChatron-DarthPoti/releases'],['Código','https://github.com/DarthPoti/Obs-TotalChatron-DarthPoti']],
   ai:'El código de TotalChatron lo escribió Claude, una IA de Anthropic, siguiendo el diseño y las pruebas de DarthPoti, que lo revisa y lo prueba en sus directos.'},
  /*endpj:totalchatron*//*anchor:pj*/
 };
@@ -1385,7 +1386,7 @@ const renderProj=id=>{const p=PJ[id];if(!p)return false;
  const tag=p.tag?`<span class="chip beta">${esc(p.tag)}</span>`:'';
  const cover=p.cover?`<div class="cover"><img src="${p.cover}" alt="${esc(p.n)}"></div>`:`<div class="cover"><div class="thumb phx"><span class="grad">${esc(p.n)}</span></div></div>`;
  const links=(p.links||[]).map(([l,u,pri])=>`<a href="${u}" class="btn ${pri?'pri':'ghost'}">${esc(l)}</a>`).join('');
- const vEn=LANG==='en'&&p.videoEn;const video=p.video?`<div class="vbox"><video src="${vEn?p.videoEn:p.video}" poster="${(vEn?p.posterEn:p.poster)||''}" data-es="${p.video}" data-en="${p.videoEn||p.video}" data-pes="${p.poster||''}" data-pen="${p.posterEn||p.poster||''}" controls muted loop playsinline preload="metadata"></video></div>`:`<div class="vbox phx"><div><div class="play"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15l12-7.5z"/></svg></div><p>Vídeo del proyecto: próximamente</p></div></div>`;
+ const vEn=LANG==='en'&&p.videoEn;const video=p.video?`<div class="vbox${p.vert?' vert':''}"><video src="${vEn?p.videoEn:p.video}" poster="${(vEn?p.posterEn:p.poster)||''}" data-es="${p.video}" data-en="${p.videoEn||p.video}" data-pes="${p.poster||''}" data-pen="${p.posterEn||p.poster||''}" controls muted loop playsinline preload="metadata"></video></div>`:`<div class="vbox phx"><div><div class="play"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15l12-7.5z"/></svg></div><p>Vídeo del proyecto: próximamente</p></div></div>`;
  const gal=p.gal?G[p.gal].map((e,k)=>`<button data-g="${p.gal}" data-i="${k}" aria-label="Ampliar: ${esc(e[1])}"><img src="${gSrc(e)}"${gEn(e)} alt="" loading="lazy"><span>${esc(e[1])}</span></button>`).join(''):'';
  const galPh=p.galNote||!p.gal?`<div class="ph2">${esc(p.galNote||'Imágenes: próximamente')}</div>`:'';
  $('v-proj').innerHTML=`
