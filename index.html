@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CodePoti · Plugins gratis para OBS Studio, by DarthPoti</title>
-<meta name="description" content="Plugins gratis y de código abierto para OBS Studio en Windows, macOS y Linux: censura de palabrotas, cámara animada, calidades de Twitch, clips automáticos, música en pantalla, avisos de ritmo, multichat, efectos y alertas. By DarthPoti.">
+<meta name="description" content="Plugins gratis para OBS Studio (Windows, macOS y Linux): censura de palabrotas, clips automáticos, multichat, alertas, calidades de Twitch y más. By DarthPoti.">
 <meta name="author" content="DarthPoti">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <!-- SEO V1.0 (Ernesto): el canonical lo pone el script de idioma (/ en español, /?lang=en en inglés) -->
@@ -505,6 +505,10 @@ summary{font-weight:500}
 .tolink{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:14px;font-weight:600;color:var(--oro-claro)}
 .tolink:hover{color:#fff}
 .tolink svg{width:14px;height:14px}
+.golink{cursor:pointer}
+h3.golink:hover{opacity:.85}
+.media .main.golink,.stage .scene.golink{transition:transform .2s,box-shadow .2s}
+.media .main.golink:hover,.stage .scene.golink:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(212,169,55,.18)}
 
 /* demo Censortron */
 .cz .wave{display:flex;align-items:center;gap:3px;height:38px}
@@ -1449,7 +1453,7 @@ const trEl=el=>{ATTRS.forEach(a=>{if(!el.hasAttribute(a))return;const k='data-es
 const trTree=root=>{if(root.nodeType===3){trNode(root);return;}if(root.nodeType!==1||skipEl(root))return;
  trEl(root);root.querySelectorAll('*').forEach(e=>{if(!skipEl(e))trEl(e);});
  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))trNode(n);};
-const META={description:['Plugins gratis y de código abierto para OBS Studio en Windows, macOS y Linux: censura de palabrotas, cámara animada, calidades de Twitch, clips automáticos, música en pantalla, avisos de ritmo, multichat, efectos y alertas. By DarthPoti.','Free, open-source plugins for OBS Studio on Windows, macOS and Linux: swear word bleeping, animated camera, Twitch quality options, automatic clips, now-playing music, pacing reminders, multichat, effects and alerts. By DarthPoti.'],
+const META={description:['Plugins gratis para OBS Studio (Windows, macOS y Linux): censura de palabrotas, clips automáticos, multichat, alertas, calidades de Twitch y más. By DarthPoti.','Free plugins for OBS Studio (Windows, macOS, Linux): swear word bleeping, automatic clips, multichat, alerts, Twitch quality options and more. By DarthPoti.'],
  'og:description':['Plugins gratis y de código abierto para OBS, by DarthPoti.','Free, open-source plugins for OBS, by DarthPoti.'],
  'og:title':['CodePoti · Plugins gratis para OBS Studio, by DarthPoti','CodePoti · Free plugins for OBS Studio, by DarthPoti'],
  'og:locale':['es_ES','en_US'],'og:locale:alternate':['en_US','es_ES'],
@@ -1471,6 +1475,20 @@ $('lang').addEventListener('click',()=>setLang(LANG==='es'?'en':'es'));
 setLang(LANG);
 addEventListener('hashchange',route);route();
 }
+
+/* Título y portada de cada ficha llevan a su página de proyecto */
+(function(){
+  document.querySelectorAll('article').forEach(function(a){
+    var l=a.querySelector('a.tolink[href^="#proyecto-"]'); if(!l) return;
+    var h=l.getAttribute('href');
+    a.querySelectorAll('.media .main, .stage .scene, h3').forEach(function(el){
+      el.classList.add('golink'); if(!el.closest('[aria-hidden="true"]')){ el.setAttribute('role','link'); el.setAttribute('tabindex','0'); }
+      function go(e){ if(e.target.closest('button,input,select,textarea,a')) return; location.hash=h; setTimeout(function(){scrollTo(0,0);},50); }
+      el.addEventListener('click',go);
+      el.addEventListener('keydown',function(e){ if(e.key==='Enter') go(e); });
+    });
+  });
+})();
 </script>
 </body>
 </html>
