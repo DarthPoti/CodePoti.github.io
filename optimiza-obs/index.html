@@ -55,6 +55,9 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 .logo{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--oro-claro),var(--oro) 55%,var(--oro-oscuro));display:grid;place-items:center;color:var(--sobre-oro);font-weight:900}
 .lang{display:flex;border:1px solid var(--borde);border-radius:999px;overflow:hidden}
 .lang button{background:none;border:0;color:var(--mist);font:600 .8rem inherit;font-family:inherit;padding:7px 13px;cursor:pointer}
+.lang button{min-height:44px}
+.volver{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--mist);text-decoration:none;font-weight:600;font-size:.9rem}
+.volver:hover{color:#fff}
 .lang button.on{background:var(--oro);color:var(--sobre-oro)}
 .hero{padding:26px 0 18px}
 .kicker{display:inline-flex;gap:8px;align-items:center;font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--oro)}
@@ -154,14 +157,14 @@ footer b{color:var(--oro)}
 <div class="wrap">
 <header class="top">
   <a class="brand" href="https://codepoti.com/" aria-label="CodePoti by DarthPoti"><img src="/img/logo-codepoti.svg" alt="CodePoti by DarthPoti" width="138" height="42" style="height:42px;width:auto;display:block"></a>
-  <div class="lang" role="group" aria-label="Idioma / Language"><button data-l="es">ES</button><button data-l="en">EN</button></div>
+  <div style="display:flex;align-items:center;gap:10px"><a class="volver" href="/#plugins">← Plugins</a><div class="lang" role="group" aria-label="Idioma / Language"><button data-l="es">ES</button><button data-l="en">EN</button></div></div>
 </header>
 
 <section class="hero">
-  <span class="kicker" data-t="kicker"></span>
-  <h1 data-t="h1" data-html></h1>
-  <p class="lede" data-t="lede"></p>
-  <div class="badges"><span class="badge" data-t="b1"></span><span class="badge" data-t="b2"></span><span class="badge" data-t="b3"></span></div>
+  <span class="kicker" data-t="kicker">Herramienta gratis de CodePoti</span>
+  <h1 data-t="h1" data-html>Optimiza tu <span>OBS</span></h1>
+  <p class="lede" data-t="lede">Cuéntanos qué equipo tienes, cuánto internet de subida y dónde emites. Al momento te decimos qué poner en cada pestaña de OBS para que tu directo se vea nítido y tu juego no pierda fluidez.</p>
+  <div class="badges"><span class="badge" data-t="b1">Twitch · YouTube · Kick · TikTok</span><span class="badge" data-t="b2">Windows, Mac y Linux</span><span class="badge" data-t="b3">Pensada para OBS 30 o superior</span></div>
 </section>
 
 <div class="grid">

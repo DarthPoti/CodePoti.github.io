@@ -27,6 +27,7 @@ body{min-height:100dvh;color:var(--frost);font:16px/1.5 "Montserrat",ui-sans-ser
   background:radial-gradient(120% 60% at 50% -10%,rgb(212 169 55 / .22),transparent 60%),radial-gradient(80% 50% at 50% 110%,rgb(212 169 55 / .08),transparent 70%),var(--ink)}
 .wrap{max-width:480px;margin:0 auto;padding:calc(28px + env(safe-area-inset-top)) 20px calc(32px + env(safe-area-inset-bottom))}
 .idioma{display:flex;justify-content:flex-end;gap:4px}
+.idioma button{min-height:44px;min-width:44px}
 .idioma button{background:none;border:1px solid var(--borde);color:var(--muted);font:600 12px "Montserrat",sans-serif;padding:6px 10px;border-radius:999px;cursor:pointer;min-height:32px}
 .idioma button[aria-pressed="true"]{color:var(--ink);background:var(--oro);border-color:var(--oro)}
 header{text-align:center;margin-top:8px}
@@ -100,6 +101,8 @@ footer img{height:28px;display:block;margin:0 auto 8px}
 {
 const pon = l => {
   document.documentElement.lang = l;
+  document.title = l === 'en' ? 'DarthPoti · Socials · CodePoti' : 'DarthPoti · Redes · CodePoti';
+  document.querySelector('meta[name=description]').content = l === 'en' ? 'All of DarthPoti\'s channels in one place: YouTube, TikTok, Instagram, X, Twitch and Kick.' : 'Todos los canales de DarthPoti en un sitio: YouTube, TikTok, Instagram, X, Twitch y Kick.';
   document.querySelectorAll('[data-es]').forEach(e => { e.firstChild.nodeValue = e.dataset[l]; });
   document.querySelectorAll('.idioma button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === l)));
   try { localStorage.setItem('lang', l); } catch (e) {}
